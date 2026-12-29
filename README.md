@@ -33,7 +33,7 @@ A learner picks a mode on the home page and can change it at any time.
 
 | Part | What it does |
 | --- | --- |
-| Lessons | 8 English Grade 1 lessons, 17 English Grade 2 lessons, 10 Hindi lessons. Each lesson teaches a cell, then drills it until it has been written correctly twice. |
+| Lessons | 37 in all: 11 Hindi, 9 English Grade 1 (lesson one teaches the cell itself, with no letters, then the letters follow), and 17 English Grade 2. Each letter lesson teaches a cell, then drills it until it has been written correctly twice. |
 | Games | Five practice games: Dot Echo, Letter Hunt, Cell Sprint, Which Sign, Cell Memory. All keyboard and touch. |
 | Check | Twenty cells, scored, with a practice record at the end. |
 | Practice record | Name, date, what was checked, score, pass or fail. Printed from the browser. Labelled plainly as not a recognised qualification. |

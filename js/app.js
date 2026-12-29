@@ -150,7 +150,13 @@
     setVoice(global.Speech ? global.Speech.enabled : true);
     if ($('btn-show')) $('btn-show').textContent = t('showAnswer');
     if ($('options-summary')) $('options-summary').textContent = t('moreOptions');
-    if ($('btn-clear')) $('btn-clear').textContent = t('clear');
+    var nLessons = flatLessons().length, nGames = (global.GameRoom && global.GameRoom.list ? global.GameRoom.list.length : 0);
+    if ($('strip-num-lessons')) $('strip-num-lessons').textContent = String(nLessons);
+    if ($('strip-num-games')) $('strip-num-games').textContent = String(nGames);
+    if ($('btn-clear')) {
+      var coarse = !!(global.matchMedia && global.matchMedia('(pointer: coarse)').matches) || (global.navigator && global.navigator.maxTouchPoints > 0);
+      $('btn-clear').innerHTML = t('clear') + (coarse ? '' : ' <kbd>Backspace</kbd>');
+    }
 
     labelEnter(input ? input.value() : '');
     if ($('cell-label')) $('cell-label').textContent = t('cellLabel');
@@ -164,7 +170,6 @@
     if ($('btn-game-back')) $('btn-game-back').textContent = t('backGames');
     if ($('key-hint')) $('key-hint').textContent = t('keyHint');
     $('btn-enter').textContent = t('enter');
-    $('btn-clear').innerHTML = t('clear') + ' <kbd>Backspace</kbd>';
     $('tr-title').textContent = t('trTitle'); $('tr-label').textContent = t('trLabel');
     $('tr-go').textContent = t('trGo'); $('tr-brf').textContent = t('trBrf');
     $('tr-brf-label').textContent = t('trSize'); $('tr-note').textContent = t('trNote');
@@ -528,7 +533,7 @@
     gameCellView = new global.CellView($('game-cellview'), { caption: t('theCell') });
     runner = new global.LessonRunner({
       promptEl: $('prompt'), feedbackEl: $('feedback'), typedEl: $('typed'), progressEl: $('lesson-progress'),
-      input: input, cellView: cellView, instrEl: $('instr-block'), moreEl: $('instr-more'), nextBtn: $('btn-next'),
+      input: input, cellView: cellView, instrEl: $('instr-block'), moreEl: $('instr-more'), nextEl: $('next-preview'),
       onStep: function (i, n) { setBar(n ? (i / n) * 100 : 0); },
       onFinish: function (les) { markDone(les.id); renderLessons(); setBar(100); showLessonDone(les); }
     });

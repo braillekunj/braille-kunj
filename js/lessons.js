@@ -15,7 +15,7 @@
     this.instrEl = opts.instrEl || null;
     this.moreEl = opts.moreEl || null;
     this.lastInstruction = '';
-    this.nextBtn = opts.nextBtn || null;
+    this.nextEl = opts.nextEl || null;
     this.mode = 'voice';
     this.onFinish = opts.onFinish || function () {};
     this.onStep = opts.onStep || null;
@@ -84,7 +84,7 @@
 
   /* One control at the end, always in the same place, always saying what pressing it does. */
   Runner.prototype.updateNext = function () {
-    var b = this.nextBtn;
+    var b = this.nextEl;
     if (!b) return;
     var nxt = this.lesson && this.lesson.steps[this.idx + 1];
     var hi = this.lang === 'hi';
@@ -93,9 +93,7 @@
     else if (nxt.prompt) what = this.t(nxt.prompt);
     else if (nxt.type === 'drill') what = hi ? '\u0905\u092d\u094d\u092f\u093e\u0938' : 'the practice';
     else what = hi ? '\u0905\u0917\u0932\u093e \u0928\u093f\u0930\u094d\u0926\u0947\u0936' : 'the next instruction';
-    var label = (hi ? '\u0906\u0917\u0947: ' : 'Next: ') + what;
-    b.textContent = label;
-    b.setAttribute('aria-label', label);
+    b.textContent = (hi ? '\u0906\u0917\u0947: ' : 'Next: ') + what;
   };
 
   Runner.prototype.sayInstruction = function () {

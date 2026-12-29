@@ -402,8 +402,9 @@ html[lang="hi"] .lesson-kicker{letter-spacing:.01em;text-transform:none;font-siz
   .cell{gap:6px}
   .cell .dot{height:58px;min-height:52px;font-size:.95rem}
 }
-.next-step{margin-top:10px;border-color:var(--accent);color:var(--accent-ink);font-weight:700;text-align:left;justify-content:flex-start;padding-left:18px}
-.next-step:hover{background:var(--accent-soft)}
+/* what comes next: a line to read, not a control to press. The only action is Enter. */
+.next-preview{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--accent-soft);color:var(--accent-ink);font-weight:700;font-size:1rem;line-height:1.35}
+.next-preview:empty{display:none}
 .row2{display:flex;gap:10px;margin-top:10px}
 .row2 .btn{flex:1 1 0}
 .feedback{min-height:0;margin:12px 0 0;font-size:1rem}
