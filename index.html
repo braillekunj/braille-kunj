@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Braille Kunj · ब्रैल कुंज</title>
+<meta name="description" content="Learn braille from the first dot. Hindi (Bharati Braille 2.1) and English (UEB Grade 1, with the Grade 2 contractions) lessons, games and practice for adult beginners, with speech and a visible cell. Works on a computer or a phone.">
+<meta name="theme-color" content="#22307a">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta property="og:title" content="Braille Kunj · ब्रैल कुंज">
+<meta property="og:description" content="Learn braille from the first dot. Hindi and English lessons, games and practice, with speech and a visible cell.">
+<meta property="og:image" content="logo-wordmark.svg">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="topbar">
+  <a class="brand" href="#" id="brand-home">
+    <img src="logo.svg" alt="" width="40" height="40" class="brand-mark">
+    <span class="brand-text">
+      <span class="brand-name" id="brand-name">Braille Kunj</span>
+      <span class="brand-tag" id="brand-tag">Learn braille from the first dot</span>
+    </span>
+  </a>
+  <nav class="langs" aria-label="Language">
+    <button type="button" id="lang-hi" class="chip" aria-pressed="false" lang="hi">हिंदी</button>
+    <button type="button" id="lang-en" class="chip" aria-pressed="true">English</button>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section id="view-home" class="view">
+    <div class="hero">
+      <h1 class="hero-title" id="hero-title">Braille Kunj</h1>
+      <p class="hero-lede" id="home-lede">Learn braille from the first dot, on a computer or a phone, with speech. You do not need a teacher beside you.</p>
+      <div class="hero-actions">
+        <button type="button" class="btn primary lg" data-go="learn" id="hero-start">Start learning</button>
+        <button type="button" class="btn lg" data-go="translate" id="hero-translate">Translate text</button>
+      </div>
+    </div>
+
+    <div class="mode-card" id="mode-card">
+      <h2 id="mode-title">How will you use this?</h2>
+      <p class="hint" id="mode-hint">It changes how much is spoken and how much is shown. You can change it later.</p>
+      <div class="mode-options">
+        <button type="button" class="mode-opt" data-mode="audio">
+          <span class="mode-name" id="mode-audio">I listen</span>
+          <span class="mode-sub" id="mode-audio-sub">Speech first. For screen reader and keyboard users.</span>
+        </button>
+        <button type="button" class="mode-opt" data-mode="visual">
+          <span class="mode-name" id="mode-visual">I can see the screen</span>
+          <span class="mode-sub" id="mode-visual-sub">The cell is always drawn, with speech as well.</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="cards">
+      <button type="button" class="card" data-go="learn">
+        <svg class="card-icon" viewBox="0 0 24 40" width="18" height="30" aria-hidden="true"><circle cx="6" cy="6" r="3.4" fill="#22307a"/><circle cx="18" cy="6" r="3.4" fill="none" stroke="#cfc9bb" stroke-width="1.6"/><circle cx="6" cy="20" r="3.4" fill="none" stroke="#cfc9bb" stroke-width="1.6"/><circle cx="18" cy="20" r="3.4" fill="none" stroke="#cfc9bb" stroke-width="1.6"/><circle cx="6" cy="34" r="3.4" fill="none" stroke="#cfc9bb" stroke-width="1.6"/><circle cx="18" cy="34" r="3.4" fill="none" stroke="#cfc9bb" stroke-width="1.6"/></svg>
+        <span class="card-title" id="home-learn">Learn</span>
+        <span class="card-sub" id="home-learn-sub">Lessons from zero</span>
+      </button>
+      <button type="button" class="card" data-go="translate">
+        <svg class="card-icon" viewBox="0 0 24 40" width="18" height="30" aria-hidden="true"><circle cx="6" cy="6" r="3.4" fill="none" stroke="#cfc9bb" stroke-width="1.6"/><circle cx="18" cy="6" r="3.4" fill="none" stroke="#cfc9bb" stroke-width="1.6"/><circle cx="6" cy="20" r="3.4" fill="#22307a"/><circle cx="18" cy="20" r="3.4" fill="#22307a"/><circle cx="6" cy="34" r="3.4" fill="none" stroke="#cfc9bb" stroke-width="1.6"/><circle cx="18" cy="34" r="3.4" fill="#22307a"/></svg>
+        <span class="card-title" id="home-translate">Translate</span>
+        <span class="card-sub" id="home-translate-sub">Text to braille, and a .brf file</span>
+      </button>
+      <button type="button" class="card" data-go="games">
+        <svg class="card-icon" viewBox="0 0 24 40" width="18" height="30" aria-hidden="true"><circle cx="6" cy="6" r="3.4" fill="#22307a"/><circle cx="18" cy="6" r="3.4" fill="none" stroke="#cfc9bb" stroke-width="1.6"/><circle cx="6" cy="20" r="3.4" fill="#22307a"/><circle cx="18" cy="20" r="3.4" fill="none" stroke="#cfc9bb" stroke-width="1.6"/><circle cx="6" cy="34" r="3.4" fill="none" stroke="#cfc9bb" stroke-width="1.6"/><circle cx="18" cy="34" r="3.4" fill="#22307a"/></svg>
+        <span class="card-title" id="home-games">Games</span>
+        <span class="card-sub" id="home-games-sub">Practice what you learned</span>
+      </button>
+      <button type="button" class="card" data-go="about">
+        <svg class="card-icon" viewBox="0 0 24 40" width="18" height="30" aria-hidden="true"><circle cx="6" cy="6" r="3.4" fill="none" stroke="#cfc9bb" stroke-width="1.6"/><circle cx="18" cy="6" r="3.4" fill="none" stroke="#cfc9bb" stroke-width="1.6"/><circle cx="6" cy="20" r="3.4" fill="#22307a"/><circle cx="18" cy="20" r="3.4" fill="none" stroke="#cfc9bb" stroke-width="1.6"/><circle cx="6" cy="34" r="3.4" fill="none" stroke="#cfc9bb" stroke-width="1.6"/><circle cx="18" cy="34" r="3.4" fill="none" stroke="#cfc9bb" stroke-width="1.6"/></svg>
+        <span class="card-title" id="home-about">About</span>
+        <span class="card-sub" id="home-about-sub">How to use it, and what it does not do</span>
+      </button>
+    </div>
+  </section>
+
+  <section id="view-learn" class="view" hidden>
+    <h2 id="learn-title">Learn braille</h2>
+    <p class="hint" id="learn-hint">Start at lesson 1. A lesson waits until you have the cells.</p>
+    <ol id="lesson-list" class="lesson-list"></ol>
+    <div class="check-bar">
+      <button type="button" class="btn primary" id="btn-check">Check what you know</button>
+      <span class="hint small" id="check-hint">Twenty cells, scored, with a practice record at the end.</span>
+    </div>
+    <button type="button" class="btn back" data-go="home">Back to home</button>
+  </section>
+
+  <section id="view-lesson" class="view" hidden>
+    <div class="lesson-head">
+      <h2 id="lesson-name">Lesson</h2>
+      <p class="progress" id="lesson-progress"></p>
+    </div>
+    <p class="voice-note" id="voice-note" hidden></p>
+
+    <div class="stage">
+      <div class="stage-left">
+        <p class="prompt" id="prompt" aria-live="polite"></p>
+        <div id="cellview" class="cellview" hidden></div>
+        <p class="typed" id="typed" aria-live="polite"></p>
+        <p class="feedback" id="feedback" aria-live="assertive"></p>
+      </div>
+      <div class="stage-right">
+        <p class="cell-label" id="cell-label">Your cell</p>
+        <div class="cell" id="cell" role="group" aria-label="Braille cell, six dots"></div>
+        <button type="button" class="btn primary wide" id="btn-enter">Enter cell</button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button type="button" class="btn" id="btn-repeat">Repeat <kbd>Alt+R</kbd></button>
+      <button type="button" class="btn" id="btn-show">Show cell</button>
+      <button type="button" class="btn" id="btn-clear">Clear <kbd>Backspace</kbd></button>
+    </div>
+    <div class="controls">
+      <button type="button" class="btn back" data-go="learn">Back to lessons</button>
+      <button type="button" class="btn back" data-go="home">Back to home</button>
+    </div>
+    <p class="hint small" id="key-hint">On a computer press S D F J K L for dots 1 to 6, then Enter. On a phone tap the dots, then Enter.</p>
+  </section>
+
+  <section id="view-translate" class="view" hidden>
+    <h2 id="tr-title">Translate</h2>
+    <label class="field">
+      <span id="tr-label">Text to translate</span>
+      <textarea id="tr-input" rows="6" spellcheck="false"></textarea>
+    </label>
+    <div class="controls">
+      <button type="button" class="btn primary" id="tr-go">Translate</button>
+      <button type="button" class="btn" id="tr-brf">Download .brf</button>
+    </div>
+    <label class="field">
+      <span id="tr-brf-label">Page size for .brf</span>
+      <select id="tr-size">
+        <option value="40x25" id="tr-size-a">40 by 25 (default)</option>
+        <option value="34x28" id="tr-size-b">34 by 28 (Index Basic-D, common in India)</option>
+        <option value="39x25" id="tr-size-c">39 by 25</option>
+        <option value="36x28" id="tr-size-d">36 by 28</option>
+      </select>
+    </label>
+    <p class="hint" id="tr-note">Rupee amounts are written as "Rs." because no braille sign is standard for the rupee.</p>
+    <div id="tr-out" class="braille-out" aria-live="polite"></div>
+    <button type="button" class="btn back" data-go="home">Back to home</button>
+  </section>
+
+  <section id="view-games" class="view" hidden>
+    <h2 id="games-title">Game room</h2>
+    <p class="hint" id="games-hint">Practice what you have learned. Every game works with the keyboard and with the phone.</p>
+    <div class="cards" id="game-list"></div>
+    <button type="button" class="btn back" data-go="home">Back to home</button>
+  </section>
+
+
+  <section id="view-game" class="view" hidden>
+    <div class="lesson-head">
+      <h2 id="game-title">Game</h2>
+      <p class="progress" id="game-status"></p>
+    </div>
+    <p class="voice-note" id="game-voice-note" hidden></p>
+    <div class="stage">
+      <div class="stage-left">
+        <p class="prompt" id="game-prompt" aria-live="polite"></p>
+        <div id="game-cellview" class="cellview" hidden></div>
+        <div id="game-choices" class="choices" hidden></div>
+        <p class="feedback" id="game-feedback" aria-live="assertive"></p>
+      </div>
+      <div class="stage-right">
+        <p class="cell-label" id="game-cell-label">Your cell</p>
+        <div class="cell" id="game-cell" role="group" aria-label="Braille cell, six dots"></div>
+        <button type="button" class="btn primary wide" id="btn-game-enter">Enter cell</button>
+      </div>
+    </div>
+    <div class="controls">
+      <button type="button" class="btn" id="btn-game-repeat">Repeat</button>
+      <button type="button" class="btn" id="btn-game-clear">Clear</button>
+      <button type="button" class="btn" data-go="games" id="btn-game-back">Back to the game room</button>
+    </div>
+  </section>
+
+
+  <section id="view-record" class="view" hidden>
+    <h2 id="record-title">Practice record</h2>
+    <div class="field">
+      <span id="record-name-label">Your name, for the record</span>
+      <input id="record-name" type="text" autocomplete="name" maxlength="60">
+    </div>
+    <div id="record-body"></div>
+    <div class="controls">
+      <button type="button" class="btn" id="btn-print">Print this record</button>
+      <button type="button" class="btn back" data-go="learn">Back to lessons</button>
+      <button type="button" class="btn back" data-go="home">Back to home</button>
+    </div>
+  </section>
+
+  <section id="view-about" class="view" hidden>
+    <h2 id="about-title">About Braille Kunj</h2>
+    <div id="about-body" class="prose"></div>
+    <button type="button" class="btn back" data-go="home">Back to home</button>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <img src="logo.svg" alt="" width="28" height="28" class="foot-mark">
+  <p id="foot-line">Braille Kunj. Hindi in Bharati Braille 2.1, English in UEB Grade 1 and the Grade 2 contractions. Translation is Grade 1. A practice tool, not a recognised qualification.</p>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/hindi.js"></script>
+<script src="js/english.js"></script>
+<script src="js/speech.js"></script>
+<script src="js/braille.js"></script>
+<script src="js/cellview.js"></script>
+<script src="js/lessons.js"></script>
+<script src="js/lessons-en.js"></script>
+<script src="js/lessons-hi.js"></script>
+<script src="js/lessons-en-g2.js"></script>
+<script src="js/brf.js"></script>
+<script src="js/games.js"></script>
+<script src="js/exam.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
