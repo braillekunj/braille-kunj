@@ -376,13 +376,6 @@ html[lang="hi"] .instr-kicker{letter-spacing:.01em;text-transform:none;font-size
 .typed{font-size:1rem;font-weight:600}
 
 /* the six dots read 1 2 3 4 5 6 to a screen reader and still look like a cell */
-.cell .dot[data-dot="1"]{order:1}
-.cell .dot[data-dot="2"]{order:3}
-.cell .dot[data-dot="3"]{order:5}
-.cell .dot[data-dot="4"]{order:2}
-.cell .dot[data-dot="5"]{order:4}
-.cell .dot[data-dot="6"]{order:6}
-.cell{grid-auto-flow:row}
 /* the instruction is a real heading: it is what VoiceOver lands on */
 h2.instr-text{margin:0;font-size:clamp(1.35rem,4.6vw,1.9rem);line-height:1.24;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
 html[lang="hi"] h2.instr-text{line-height:1.4}
@@ -396,9 +389,28 @@ html[lang="hi"] .lesson-kicker{letter-spacing:.01em;text-transform:none;font-siz
 
 /* the top bar on a phone: the voice switch keeps its name but loses its words */
 @media (max-width:520px){
-  #btn-voice-text{display:none}
-  .voice-switch{padding:10px 12px;min-width:44px;justify-content:center}
+  .voice-switch{padding:8px 10px;min-width:44px;justify-content:center;font-size:.8rem;gap:6px}
   .brand-name{white-space:nowrap}
   .brand{gap:8px}
   .brand-mark{width:34px;height:34px}
 }
+
+/* ---------------- the lesson screen ---------------- */
+.cell{display:flex;flex-direction:row;gap:8px;margin:0 0 16px;touch-action:none;flex-wrap:nowrap}
+.cell .dot{flex:1 1 0;min-width:0;width:auto;height:64px;min-height:56px;font-size:1rem;border-radius:16px}
+@media (max-width:420px){
+  .cell{gap:6px}
+  .cell .dot{height:58px;min-height:52px;font-size:.95rem}
+}
+.next-step{margin-top:10px;border-color:var(--accent);color:var(--accent-ink);font-weight:700;text-align:left;justify-content:flex-start;padding-left:18px}
+.next-step:hover{background:var(--accent-soft)}
+.row2{display:flex;gap:10px;margin-top:10px}
+.row2 .btn{flex:1 1 0}
+.feedback{min-height:0;margin:12px 0 0;font-size:1rem}
+.feedback:empty{display:none}
+.instr h1.instr-text{margin:0}
+.more-options{margin-top:26px;border-top:1px solid var(--line);padding-top:12px}
+.more-options summary{cursor:pointer;color:var(--muted);font-size:.92rem;padding:8px 0;min-height:44px;display:flex;align-items:center}
+.more-options[open] summary{color:var(--ink)}
+/* in a lesson the page keeps only what the lesson needs */
+body.in-lesson .foot{display:none}

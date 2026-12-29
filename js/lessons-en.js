@@ -2,8 +2,8 @@ window.LESSONS_EN = [
  {
   "id": "en1",
   "title": {
-   "en": "The cell, and the first five letters",
-   "hi": "सेल, और पहले पाँच अक्षर"
+   "en": "The cell: six dots, two columns",
+   "hi": "सेल: छह बिंदु, दो कतारें"
   },
   "steps": [
    {
@@ -133,10 +133,118 @@ window.LESSONS_EN = [
     "guided": true
    },
    {
+    "type": "learn",
+    "dots": "12",
+    "name": {
+     "en": "dots one and two",
+     "hi": "बिंदु 1 और 2"
+    },
+    "cellLabel": {
+     "en": "dots one and two",
+     "hi": "बिंदु 1 और 2"
+    },
+    "prompt": {
+     "en": "Press dots one and two together",
+     "hi": "बिंदु 1 और 2 एक साथ दबाएँ"
+    },
+    "say": {
+     "en": "Now one and two, both on the left.",
+     "hi": "अब 1 और 2, दोनों बाईं तरफ़।"
+    },
+    "guided": true
+   },
+   {
+    "type": "learn",
+    "dots": "14",
+    "name": {
+     "en": "dots one and four",
+     "hi": "बिंदु 1 और 4"
+    },
+    "cellLabel": {
+     "en": "dots one and four",
+     "hi": "बिंदु 1 और 4"
+    },
+    "prompt": {
+     "en": "Press dots one and four together",
+     "hi": "बिंदु 1 और 4 एक साथ दबाएँ"
+    },
+    "say": {
+     "en": "Now one and four, the two top dots.",
+     "hi": "अब 1 और 4, दोनों ऊपर के बिंदु।"
+    },
+    "guided": true
+   },
+   {
+    "type": "learn",
+    "dots": "25",
+    "name": {
+     "en": "dots two and five",
+     "hi": "बिंदु 2 और 5"
+    },
+    "cellLabel": {
+     "en": "dots two and five",
+     "hi": "बिंदु 2 और 5"
+    },
+    "prompt": {
+     "en": "Press dots two and five together",
+     "hi": "बिंदु 2 और 5 एक साथ दबाएँ"
+    },
+    "say": {
+     "en": "Now two and five, the two middle dots.",
+     "hi": "अब 2 और 5, दोनों बीच के बिंदु।"
+    },
+    "guided": true
+   },
+   {
+    "type": "learn",
+    "dots": "36",
+    "name": {
+     "en": "dots three and six",
+     "hi": "बिंदु 3 और 6"
+    },
+    "cellLabel": {
+     "en": "dots three and six",
+     "hi": "बिंदु 3 और 6"
+    },
+    "prompt": {
+     "en": "Press dots three and six together",
+     "hi": "बिंदु 3 और 6 एक साथ दबाएँ"
+    },
+    "say": {
+     "en": "Now three and six, the two bottom dots.",
+     "hi": "अब 3 और 6, दोनों नीचे के बिंदु।"
+    },
+    "guided": true
+   },
+   {
     "type": "say",
     "text": {
-     "en": "You have found all six dots. Now the letters: each one is a fixed set of dots, and I will name the dots and where they sit. Press Enter to go on.",
-     "hi": "आपने छहों बिंदु ढूँढ लिए। अब अक्षर: हर अक्षर बिंदुओं का एक तय सेट है, और मैं बिंदु और उनकी जगह दोनों बताऊँगा। आगे बढ़ने के लिए Enter दबाएँ।"
+     "en": "You have found all six dots and a few pairs. The next lesson brings the first letters, and each letter comes with its dots.",
+     "hi": "आपने सेल के छहों बिंदु और कुछ जोड़े ढूँढ लिए। अगले पाठ में पहले अक्षर आएँगे, और हर अक्षर के साथ उसके बिंदु बताए जाएँगे।"
+    }
+   }
+  ],
+  "about": {
+   "en": "What a braille cell is, where the six dots sit, and how to press them one at a time and in pairs. No letters yet.",
+   "hi": "ब्रैल सेल क्या है, छह बिंदु कहाँ होते हैं, और उन्हें एक-एक और जोड़े में कैसे दबाएँ। अभी कोई अक्षर नहीं।"
+  }
+ },
+ {
+  "id": "en1b",
+  "title": {
+   "en": "The first letters: a b c d e",
+   "hi": "पहले अक्षर: a b c d e"
+  },
+  "about": {
+   "en": "The first letters, each one with its dots and where they sit in the cell.",
+   "hi": "पहले अक्षर, हर एक के बिंदु और सेल में उनकी जगह के साथ।"
+  },
+  "steps": [
+   {
+    "type": "say",
+    "text": {
+     "en": "Now the letters. Each letter is a fixed set of dots, and I will name the dots and where they sit. Press Enter to go on.",
+     "hi": "अब अक्षर। हर अक्षर बिंदुओं का एक तय सेट है, और मैं बिंदु और उनकी जगह दोनों बताऊँगा। आगे बढ़ने के लिए Enter दबाएँ।"
     }
    },
    {
@@ -222,8 +330,8 @@ window.LESSONS_EN = [
    {
     "type": "say",
     "text": {
-     "en": "Now without the answer in front of you. Write each letter you hear. Two right in a row and it is yours. Press Enter to start.",
-     "hi": "अब बिना जवाब सामने देखे। जो अक्षर सुनें उसे लिखें। लगातार दो बार सही, तो वह आपका। शुरू करने के लिए Enter दबाएँ।"
+     "en": "Now without the answer in front of you. Write each letter you hear. Two right in a row and it is yours.",
+     "hi": "अब बिना जवाब सामने देखे। जो अक्षर सुनें उसे लिखें। लगातार दो बार सही, तो वह आपका।"
     }
    },
    {
@@ -266,11 +374,7 @@ window.LESSONS_EN = [
      }
     ]
    }
-  ],
-  "about": {
-   "en": "The shape of a cell, where the six dots are, and the letters a b c d e. Start here.",
-   "hi": "सेल का आकार, छह बिंदु कहाँ होते हैं, और अक्षर a b c d e। यहीं से शुरू करें।"
-  }
+  ]
  },
  {
   "id": "en2",

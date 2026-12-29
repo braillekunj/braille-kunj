@@ -18,7 +18,7 @@
       games: 'Games', gamesSub: 'Practice what you learned',
       about: 'About', aboutSub: 'How to use it, and what it does not do',
       instrKicker: 'What to do now',
-      voiceOn: 'App voice on', voiceOff: 'App voice off',
+      voiceOn: 'App voice on', voiceOff: 'App voice off', voiceShort: 'Voice', moreOptions: 'More options',
       voiceOnAria: 'App voice is on. Press to turn the app voice off.', voiceOffAria: 'App voice is off. Press to turn the app voice on.', sayAgain: 'Say it again', showAnswer: 'Show the answer',
       startHere: 'Start here', pathHint: 'Work down the list. Each lesson only uses the cells from the ones above it.',
       readPage: 'Read this page aloud', readPageText: 'Braille Kunj. Braille from the first dot, in Hindi and English, out loud and on the screen. To begin, choose I listen or I can see the screen, then press Start learning. Lesson one starts at the very beginning: what a braille cell is, and where the six dots are.',
@@ -62,7 +62,7 @@
       games: 'खेल', gamesSub: 'जो सीखा है उसका अभ्यास',
       about: 'परिचय', aboutSub: 'कैसे इस्तेमाल करें, और यह क्या नहीं करता',
       instrKicker: 'अब क्या करना है',
-      voiceOn: 'आवाज़ चालू', voiceOff: 'आवाज़ बंद',
+      voiceOn: 'आवाज़ चालू', voiceOff: 'आवाज़ बंد', voiceShort: 'आवाज़', moreOptions: 'और विकल्प',
       voiceOnAria: 'आवाज़ चालू है। बंद करने के लिए दबाएँ।', voiceOffAria: 'आवाज़ बंद है। चालू करने के लिए दबाएँ।', sayAgain: 'फिर से सुनें', showAnswer: 'जवाब दिखाएँ',
       startHere: 'यहीं से शुरू', pathHint: 'सूची में ऊपर से नीचे चलें। हर पाठ में सिर्फ़़ वही सेल आती हैं जो ऊपर के पाठों में आई हैं।',
       readPage: 'यह पृष्ठ सुनें', readPageText: 'ब्रैल कुंज। पहले बिंदु से ब्रैल, हिंदी और अंग्रेज़ी में। शुरू करने के लिए पहले चुनें कि आप सुनते हैं या स्क्रीन देख सकते हैं, फिर सीखना शुरू करें दबाएँ। पाठ एक बिलकुल शुरू से है: ब्रैल सेल क्या है, और छह बिंदु कहाँ होते हैं।',
@@ -149,9 +149,11 @@
     if (input && input._paint) input._paint();
     setVoice(global.Speech ? global.Speech.enabled : true);
     if ($('btn-show')) $('btn-show').textContent = t('showAnswer');
+    if ($('options-summary')) $('options-summary').textContent = t('moreOptions');
+    if ($('btn-clear')) $('btn-clear').textContent = t('clear');
 
     labelEnter(input ? input.value() : '');
-    $('cell-label').textContent = t('cellLabel');
+    if ($('cell-label')) $('cell-label').textContent = t('cellLabel');
     if ($('game-cell-label')) $('game-cell-label').textContent = t('cellLabel');
     if (gameCellView) gameCellView.setCaption(t('theCell'));
     if (cellView) cellView.setCaption(t('theCell'));
@@ -160,7 +162,7 @@
       if (o) o.textContent = t('size' + 'ABCD'[i]);
     });
     if ($('btn-game-back')) $('btn-game-back').textContent = t('backGames');
-    $('key-hint').textContent = t('keyHint');
+    if ($('key-hint')) $('key-hint').textContent = t('keyHint');
     $('btn-enter').textContent = t('enter');
     $('btn-clear').innerHTML = t('clear') + ' <kbd>Backspace</kbd>';
     $('tr-title').textContent = t('trTitle'); $('tr-label').textContent = t('trLabel');
@@ -193,6 +195,7 @@
       if (el) el.hidden = (v !== view);
     });
     state.view = view;
+    document.body.classList.toggle('in-lesson', view === 'lesson' || view === 'game');
     if (view === 'lesson' && $('instr-block')) { $('instr-block').focus(); return; }
     var h = $('view-' + view).querySelector('h1,h2');
     if (h) { h.setAttribute('tabindex', '-1'); h.focus(); }
@@ -202,6 +205,8 @@
 
   /* The buttons say in words what they will do, not only what they look like. */
   function labelEnter(dots) {
+    var show = $('btn-show');
+    if (show) show.hidden = !!dots;
     var b = $('btn-enter');
     if (!b) return;
     var hi = state.lang === 'hi';
@@ -222,7 +227,7 @@
       b.setAttribute('aria-label', on ? t('voiceOnAria') : t('voiceOffAria'));
     }
     var txt = $('btn-voice-text');
-    if (txt) txt.textContent = on ? t('voiceOn') : t('voiceOff');
+    if (txt) txt.textContent = t('voiceShort');
   }
 
   function setBar(pct) {
@@ -303,21 +308,21 @@
     var done = $('lesson-done');
     if (done) done.hidden = true;
     setBar(0);
-    $('lesson-name').textContent = les.title[state.lang] || les.title.en;
+    if ($('lesson-name')) $('lesson-name').textContent = les.title[state.lang] || les.title.en;
     if (global.Speech) global.Speech.unlock();
     voiceNote(true);
     runner.start(les, state.lang, state.mode || 'voice');
   }
 
+  /* Said once, on the home page, before any lesson starts: never inside a lesson,
+     where the instruction has to be the first thing heard. */
   function voiceNote(alsoSpeak) {
     var missing = state.lang === 'hi' && global.Speech && !global.Speech.hasLang('hi');
-    ['voice-note', 'game-voice-note'].forEach(function (id) {
-      var el = $(id);
-      if (!el) return;
+    var el = $('voice-note');
+    if (el) {
       el.hidden = !missing;
       el.textContent = missing ? t('voiceWarn') : '';
-    });
-    /* a learner who cannot see the note has to hear why the lesson is silent */
+    }
     if (missing && alsoSpeak && global.Speech) global.Speech.say(S.en.voiceWarn);
   }
 
@@ -523,7 +528,7 @@
     gameCellView = new global.CellView($('game-cellview'), { caption: t('theCell') });
     runner = new global.LessonRunner({
       promptEl: $('prompt'), feedbackEl: $('feedback'), typedEl: $('typed'), progressEl: $('lesson-progress'),
-      input: input, cellView: cellView, instrEl: $('instr-block'), moreEl: $('instr-more'),
+      input: input, cellView: cellView, instrEl: $('instr-block'), moreEl: $('instr-more'), nextBtn: $('btn-next'),
       onStep: function (i, n) { setBar(n ? (i / n) * 100 : 0); },
       onFinish: function (les) { markDone(les.id); renderLessons(); setBar(100); showLessonDone(les); }
     });
@@ -546,7 +551,7 @@
     $('lang-en').addEventListener('click', function () { state.lang = 'en'; if (gameHost) gameHost.stop(); applyStrings(); });
     if ($('btn-repeat')) $('btn-repeat').addEventListener('click', function () { runner.sayInstruction(); });
     if ($('btn-instr-repeat')) $('btn-instr-repeat').addEventListener('click', function () { runner.sayInstruction(); });
-    $('btn-show').addEventListener('click', function () { runner.showCell(); });
+    if ($('btn-show')) $('btn-show').addEventListener('click', function () { runner.showCell(); });
     $('btn-clear').addEventListener('click', function () { input.clear(true); });
     $('btn-enter').addEventListener('click', function () { runner.press(); });
     $('btn-game-enter').addEventListener('click', function () { if (gameInput) gameInput.submit(); });

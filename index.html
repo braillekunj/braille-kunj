@@ -37,7 +37,7 @@
     </span>
   </a>
   <button type="button" class="voice-switch" id="btn-voice" aria-pressed="true">
-    <span class="dotind" aria-hidden="true"></span><span id="btn-voice-text">App voice on</span>
+    <span class="dotind" aria-hidden="true"></span><span id="btn-voice-text">Voice</span>
   </button>
   <nav class="langs" aria-label="Language">
     <button type="button" id="lang-hi" class="chip" aria-pressed="false" lang="hi">हिंदी</button>
@@ -88,6 +88,8 @@
       </div>
     </div>
 
+    <p class="voice-note" id="voice-note" hidden></p>
+
     <div class="strip">
       <div class="strip-item"><span class="strip-num">35</span><span class="strip-label" id="strip-lessons">lessons, from the first dot to Grade 2</span></div>
       <div class="strip-item"><span class="strip-num">5</span><span class="strip-label" id="strip-games">games that drill what you learned</span></div>
@@ -134,45 +136,30 @@
   </section>
 
   <section id="view-lesson" class="view" hidden>
-    <div class="lesson-head">
-      <div class="lesson-head-row">
-        <p class="lesson-kicker" id="lesson-name">Lesson</p>
-        <p class="progress" id="lesson-progress"></p>
-      </div>
-      <div class="progressbar" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="lesson-bar-wrap"><i id="lesson-bar"></i></div>
-    </div>
-    <p class="voice-note" id="voice-note" hidden></p>
-
     <div class="instr" id="instr-block" tabindex="0" role="region" aria-label="What to do now">
       <p class="instr-kicker" id="instr-kicker">What to do now</p>
-      <h2 class="instr-text" id="prompt" aria-live="polite"></h2>
+      <h1 class="instr-text" id="prompt" aria-live="polite"></h1>
       <p class="instr-more" id="instr-more"></p>
+      <p class="feedback" id="feedback" aria-live="assertive"></p>
       <button type="button" class="btn instr-repeat" id="btn-instr-repeat">Say it again</button>
     </div>
 
-    <div class="stage">
-      <div class="stage-left">
-        <div id="cellview" class="cellview" hidden></div>
-        <p class="typed" id="typed" aria-live="polite"></p>
-        <p class="feedback" id="feedback" aria-live="assertive"></p>
-      </div>
-      <div class="stage-right">
-        <p class="cell-label" id="cell-label">Your cell</p>
-        <div class="cell" id="cell" role="group" aria-label="Braille cell, six dots"></div>
-        <button type="button" class="btn primary wide" id="btn-enter">Enter cell</button>
-      </div>
-    </div>
+    <div class="cell" id="cell" role="group" aria-label="Braille cell, six dots"></div>
+    <button type="button" class="btn primary wide" id="btn-enter">Enter cell</button>
+    <button type="button" class="btn wide next-step" id="btn-next">Next</button>
 
-    <div class="controls">
-      <button type="button" class="btn" id="btn-show">Show the answer</button>
-      <button type="button" class="btn" id="btn-clear">Clear <kbd>Backspace</kbd></button>
+    <div class="row2">
+      <button type="button" class="btn" id="btn-show" hidden>Show the answer</button>
+      <button type="button" class="btn" id="btn-clear">Clear</button>
     </div>
+    <div id="cellview" class="cellview" hidden></div>
+
     <div id="lesson-done" class="lesson-done" hidden>
       <span class="bigtick" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 13l5 5L20 6" fill="none" stroke="#3a2bbd" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </span>
       <div>
-        <h3 id="lesson-done-title">Lesson done</h3>
+        <h2 id="lesson-done-title">Lesson done</h2>
         <p id="lesson-done-text"></p>
         <div class="done-actions">
           <button type="button" class="btn primary" id="btn-next-lesson">Next lesson</button>
@@ -181,11 +168,13 @@
       </div>
     </div>
 
-    <div class="controls">
-      <button type="button" class="btn back" data-go="learn">Back to lessons</button>
-      <button type="button" class="btn back" data-go="home">Back to home</button>
-    </div>
-    <p class="hint small" id="key-hint">On a computer press S D F J K L for dots 1 to 6, then Enter. On a phone tap the dots, then Enter.</p>
+    <details class="more-options" id="lesson-options">
+      <summary id="options-summary">More options</summary>
+      <div class="controls">
+        <button type="button" class="btn back" data-go="learn" id="btn-back-lessons">Back to lessons</button>
+        <button type="button" class="btn back" data-go="home">Back to home</button>
+      </div>
+    </details>
   </section>
 
   <section id="view-translate" class="view" hidden>
