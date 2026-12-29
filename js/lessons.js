@@ -53,19 +53,7 @@
     this.lookup = {};
     this.global = {};
     this.word = null;
-    var g = {};
-    if (lang === 'hi' && global.HindiBraille) {
-      Object.keys(global.HindiBraille.CELLS).forEach(function (ch) { var d = global.HindiBraille.CELLS[ch]; if (d && d.indexOf(' ') < 0) g[d] = ch; });
-    } else if (global.EnglishBraille) {
-      Object.keys(global.EnglishBraille.LETTERS).forEach(function (ch) { g[global.EnglishBraille.LETTERS[ch]] = ch; });
-    }
-    this.global = g;
-    var self = this;
-    (lesson.steps || []).forEach(function (s) {
-      if (s.items) s.items.forEach(function (it) { self.lookup[it.dots] = self.t(it.name); });
-      if (s.dots && s.name) self.lookup[s.dots] = self.t(s.name);
-      if (s.type === 'word' && s.cells) s.cells.forEach(function (c, i) { if (!self.lookup[c]) self.lookup[c] = s.word[i] || ''; });
-    });
+    this.buildLookup(lang);
     this.input.enable(true);
     this.run();
   };
@@ -98,6 +86,39 @@
 
   Runner.prototype.sayInstruction = function () {
     if (this.lastInstruction) this.sayNow(this.lastInstruction);
+  };
+
+  Runner.prototype.buildLookup = function (lang) {
+    var g = {};
+    if (lang === 'hi' && global.HindiBraille) {
+      Object.keys(global.HindiBraille.CELLS).forEach(function (ch) { var d = global.HindiBraille.CELLS[ch]; if (d && d.indexOf(' ') < 0) g[d] = ch; });
+    } else if (global.EnglishBraille) {
+      Object.keys(global.EnglishBraille.LETTERS).forEach(function (ch) { g[global.EnglishBraille.LETTERS[ch]] = ch; });
+    }
+    this.global = g;
+    this.lookup = {};
+    var self = this, lesson = this.lesson;
+    (lesson.steps || []).forEach(function (s) {
+      if (s.items) s.items.forEach(function (it) { self.lookup[it.dots] = self.t(it.name); });
+      if (s.dots && s.name) self.lookup[s.dots] = self.t(s.name);
+      if (s.type === 'word' && s.cells) s.cells.forEach(function (c, i) { if (!self.lookup[c]) self.lookup[c] = s.word[i] || ''; });
+    });
+  };
+
+  /* Switching language inside a lesson re-says the same step in the new language.
+     The place in the lesson and any dots already pressed stay exactly as they were. */
+  Runner.prototype.relang = function (lang) {
+    if (!this.lesson) return;
+    this.lang = lang;
+    this.buildLookup(lang);
+    if (global.Speech) { global.Speech.cancel(); global.Speech.setLang(lang === 'hi' ? 'hi-IN' : 'en-IN'); }
+    var step = this.lesson.steps[this.idx];
+    if (!step) return;
+    if (this.awaiting === 'word' && this.word) { this.setWordTarget(); return; }
+    if (this.awaiting === 'drill' && this.queue && this.queue.length) { this.nextDrill(); return; }
+    if (step.type === 'say') { this.sayStep(step); return; }
+    if (step.type === 'learn') { this.learnStep(step); return; }
+    this.run();
   };
 
   Runner.prototype.setProgress = function (text) {

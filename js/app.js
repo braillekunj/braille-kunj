@@ -216,8 +216,10 @@
     if (!b) return;
     var hi = state.lang === 'hi';
     var list = (dots || '').split('').join(' ');
+    var one = (dots || '').length === 1;
     b.setAttribute('aria-label', dots
-      ? (hi ? 'सेल दर्ज करें: अभी बिंदु ' + list + ' दबे हैं' : 'Enter cell: dots ' + list + ' are pressed now')
+      ? (hi ? 'सेल दर्ज करें: अभी बिंदु ' + list + (one ? ' दबा है' : ' दबे हैं')
+            : 'Enter cell: ' + (one ? 'dot ' : 'dots ') + list + (one ? ' is pressed now' : ' are pressed now'))
       : (hi ? 'सेल दर्ज करें: अभी कोई बिंदु नहीं दबा है' : 'Enter cell: no dots pressed yet'));
   }
 
@@ -485,6 +487,18 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
 
+  /* One place for a language change, so nothing is left in the old language. */
+  function switchLang(lang) {
+    if (state.lang === lang) return;
+    state.lang = lang;
+    if (gameHost) gameHost.stop();
+    applyStrings();
+    if (state.view === 'lesson' && runner && currentLesson) {
+      runner.relang(lang);
+      labelEnter(input ? input.value() : '');
+    }
+  }
+
   function setMode(mode) {
     if (mode === 'audio') mode = 'screenreader';
     if (mode === 'visual') mode = 'voice';
@@ -552,8 +566,8 @@
       b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); });
     });
 
-    $('lang-hi').addEventListener('click', function () { state.lang = 'hi'; if (gameHost) gameHost.stop(); applyStrings(); });
-    $('lang-en').addEventListener('click', function () { state.lang = 'en'; if (gameHost) gameHost.stop(); applyStrings(); });
+    $('lang-hi').addEventListener('click', function () { switchLang('hi'); });
+    $('lang-en').addEventListener('click', function () { switchLang('en'); });
     if ($('btn-repeat')) $('btn-repeat').addEventListener('click', function () { runner.sayInstruction(); });
     if ($('btn-instr-repeat')) $('btn-instr-repeat').addEventListener('click', function () { runner.sayInstruction(); });
     if ($('btn-show')) $('btn-show').addEventListener('click', function () { runner.showCell(); });
@@ -570,7 +584,9 @@
     $('brand-home').addEventListener('click', function (e) { e.preventDefault(); show('home'); });
     if ($('btn-voice')) {
       $('btn-voice').addEventListener('click', function () {
-        setVoice(!(global.Speech && global.Speech.enabled));
+        var on = !(global.Speech && global.Speech.enabled);
+        setVoice(on);
+        if (on && state.view === 'lesson' && runner && runner.sayInstruction) runner.sayInstruction();
       });
     }
     if ($('btn-read-home')) {
