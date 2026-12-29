@@ -5,7 +5,13 @@
   var S = {
     en: {
       tagline: 'Learn braille from the first dot',
-      lede: 'Learn braille from the first dot, on a computer or a phone, with speech. You do not need a teacher beside you.',
+      lede: 'Braille from the first dot, in Hindi and English, out loud and on the screen.',
+      heroSub: 'For adults starting late, and for the teachers who teach them.',
+      stripLessons: 'lessons, from the first dot to Grade 2',
+      stripGames: 'games that drill what you learned',
+      stripBrf: 'text to braille, ready for the embosser',
+      goLearn: 'Start with lesson 1', goGames: 'Go to the game room', goTranslate: 'Open the translator', goAbout: 'Read about it',
+      doneTitle: 'Lesson done.', doneText: 'You can write every cell in this lesson now.', nextLesson: 'Next lesson', allLessons: 'All lessons',
       start: 'Start learning', heroTranslate: 'Translate text',
       learn: 'Learn', learnSub: 'Lessons from zero',
       translate: 'Translate', translateSub: 'Text to braille, and a .brf file',
@@ -38,7 +44,13 @@
     },
     hi: {
       tagline: 'पहले बिंदु से ब्रैल सीखें',
-      lede: 'पहले बिंदु से ब्रैल सीखें, कंप्यूटर या फ़ोन पर, आवाज़ के साथ। साथ में शिक्षक की ज़रूरत नहीं।',
+      lede: 'पहले बिंदु से ब्रैल, हिंदी और अंग्रेज़ी में, आवाज़ के साथ और सेल सामने देखकर।',
+      heroSub: 'देर से शुरू करने वाले बड़ों के लिए, और उन्हें पढ़ाने वाले शिक्षकों के लिए।',
+      stripLessons: 'पाठ, पहले बिंदु से ग्रेड 2 तक',
+      stripGames: 'खेल, जो सीखा है उसका अभ्यास',
+      stripBrf: 'टेक्स्ट से ब्रैल, एम्बॉसर के लिए तैयार',
+      goLearn: 'पाठ 1 से शुरू करें', goGames: 'खेल कक्ष में जाएँ', goTranslate: 'अनुवाद खोलें', goAbout: 'परिचय पढ़ें',
+      doneTitle: 'पाठ पूरा हुआ।', doneText: 'अब आप इस पाठ की हर सेल लिख सकते हैं।', nextLesson: 'अगला पाठ', allLessons: 'सारे पाठ',
       start: 'सीखना शुरू करें', heroTranslate: 'टेक्स्ट का अनुवाद',
       learn: 'सीखें', learnSub: 'शुरू से पाठ',
       translate: 'अनुवाद', translateSub: 'टेक्स्ट से ब्रैल, और .brf फ़ाइल',
@@ -94,6 +106,18 @@
     $('brand-tag').textContent = t('tagline');
     $('hero-title').textContent = nm();
     $('home-lede').textContent = t('lede');
+    if ($('home-sub')) $('home-sub').textContent = t('heroSub');
+    if ($('hero-eyebrow')) $('hero-eyebrow').textContent = (BK.maker || {})[state.lang] || 'Accessible Tantra';
+    if ($('hero-cell-sub')) $('hero-cell-sub').textContent = state.lang === 'hi' ? 'बिंदु 1 और 3' : 'dots 1 and 3';
+    if ($('strip-lessons')) $('strip-lessons').textContent = t('stripLessons');
+    if ($('strip-games')) $('strip-games').textContent = t('stripGames');
+    if ($('strip-brf')) $('strip-brf').textContent = t('stripBrf');
+    if ($('home-learn-go')) $('home-learn-go').textContent = t('goLearn');
+    if ($('home-games-go')) $('home-games-go').textContent = t('goGames');
+    if ($('home-translate-go')) $('home-translate-go').textContent = t('goTranslate');
+    if ($('home-about-go')) $('home-about-go').textContent = t('goAbout');
+    if ($('lesson-done-title')) $('lesson-done-title').textContent = t('doneTitle');
+    if ($('btn-next-lesson')) $('btn-next-lesson').textContent = t('nextLesson');
     $('hero-start').textContent = t('start');
     $('hero-translate').textContent = t('heroTranslate');
     $('mode-title').textContent = t('modeTitle');
@@ -157,6 +181,36 @@
 
   function lessonsFor(lang) { return (global.LESSONS && global.LESSONS[lang]) || []; }
 
+  function setBar(pct) {
+    var bar = $('lesson-bar');
+    var wrap = $('lesson-bar-wrap');
+    if (bar) bar.style.width = Math.max(0, Math.min(100, pct)) + '%';
+    if (wrap) wrap.setAttribute('aria-valuenow', String(Math.round(pct)));
+  }
+
+  function flatLessons() {
+    var out = [];
+    lessonGroups().forEach(function (g) { out = out.concat(g.items); });
+    return out;
+  }
+
+  function nextLesson(les) {
+    var all = flatLessons();
+    var i = all.indexOf(les);
+    return (i >= 0 && i + 1 < all.length) ? all[i + 1] : null;
+  }
+
+  function showLessonDone(les) {
+    var box = $('lesson-done');
+    if (!box) return;
+    var nx = nextLesson(les);
+    $('lesson-done-text').textContent = t('doneText') + (nx ? '' : ' ' + t('allLessons') + '.');
+    $('btn-next-lesson').hidden = !nx;
+    $('btn-next-lesson').onclick = nx ? function () { startLesson(nx); } : null;
+    box.hidden = false;
+    if (global.Speech) global.Speech.say(t('doneTitle') + ' ' + t('doneText'));
+  }
+
   /* Both scripts, always. A Hindi-medium learner still needs English braille, and a sighted
      trainee may want Hindi: the list shows both, in the language the learner is reading. */
   function lessonGroups() {
@@ -199,6 +253,9 @@
   function startLesson(les) {
     currentLesson = les;
     show('lesson');
+    var done = $('lesson-done');
+    if (done) done.hidden = true;
+    setBar(0);
     $('lesson-name').textContent = les.title[state.lang] || les.title.en;
     if (global.Speech) global.Speech.unlock();
     voiceNote();
@@ -227,13 +284,22 @@
       list.appendChild(p);
       return;
     }
-    games.forEach(function (g) {
+    /* one dot more for each game: a quiet count, not decoration */
+    var icons = [
+      [1, 0, 0, 0, 0, 0], [1, 1, 0, 0, 0, 0], [1, 0, 1, 0, 1, 0], [1, 1, 1, 1, 0, 0], [1, 1, 1, 1, 1, 1]
+    ];
+    games.forEach(function (g, gi) {
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'card';
-      b.innerHTML = '<span class="card-title">' + (g.title[state.lang] || g.title.en) + '</span>' +
+      b.className = 'game-card';
+      var pat = icons[gi % icons.length];
+      var icon = '<span class="card-icon" aria-hidden="true">' + pat.map(function (on) {
+        return '<i class="' + (on ? '' : 'flat') + '"></i>';
+      }).join('') + '</span>';
+      b.innerHTML = icon +
+                    '<span class="card-title">' + (g.title[state.lang] || g.title.en) + '</span>' +
                     '<span class="card-sub">' + (g.desc[state.lang] || g.desc.en) + '</span>' +
-                    '<span class="card-sub"><strong>' + t('play') + '</strong></span>';
+                    '<span class="game-play">' + t('play') + '</span>';
       b.addEventListener('click', function () { startGame(g); });
       list.appendChild(b);
     });
@@ -397,7 +463,8 @@
     runner = new global.LessonRunner({
       promptEl: $('prompt'), feedbackEl: $('feedback'), typedEl: $('typed'), progressEl: $('lesson-progress'),
       input: input, cellView: cellView,
-      onFinish: function (les) { markDone(les.id); renderLessons(); }
+      onStep: function (i, n) { setBar(n ? (i / n) * 100 : 0); },
+      onFinish: function (les) { markDone(les.id); renderLessons(); setBar(100); showLessonDone(les); }
     });
     input.onEscape = function () { show('learn'); input.enable(false); };
 

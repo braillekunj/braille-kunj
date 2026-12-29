@@ -14,6 +14,7 @@
     this.cellView = opts.cellView || null;
     this.mode = 'visual';
     this.onFinish = opts.onFinish || function () {};
+    this.onStep = opts.onStep || null;
     this.lesson = null;
     this.lang = 'en';
     this.idx = 0;
@@ -26,6 +27,7 @@
     this.lookup = {};
     this.global = {};
     this.word = null;
+    this.locked = false;
   }
 
   Runner.prototype.t = function (v) {
@@ -63,7 +65,11 @@
     this.run();
   };
 
-  Runner.prototype.setProgress = function (text) { if (this.progressEl) this.progressEl.textContent = text; };
+  Runner.prototype.setProgress = function (text) {
+    if (this.progressEl) this.progressEl.textContent = text;
+    var m = /^(\d+)\s*\/\s*(\d+)$/.exec(String(text).trim());
+    if (m && this.onStep) this.onStep(parseInt(m[1], 10), parseInt(m[2], 10));
+  };
 
   Runner.prototype.run = function () {
     var step = this.lesson.steps[this.idx];
@@ -114,7 +120,7 @@
   };
 
   Runner.prototype.nextDrill = function () {
-    if (!this.queue.length) { this.idx++; return this.run(); }
+    if (!this.queue.length) { this.advance(); return; }
     var item = this.queue[0];
     this.expected = item.dots;
     var name = this.t(item.name);
@@ -143,10 +149,19 @@
   };
 
   Runner.prototype.press = function () {
+    if (this.locked) return;
     if (this.awaiting === 'say') { this.idx++; this.run(); return; }
     var got = this.input.value();
     if (!got) return;
     this.check(got);
+  };
+
+  /* Move on a beat after the praise, so the tick is seen as well as said.
+     Nothing is carried by the animation alone: the words are in the live region too. */
+  Runner.prototype.advance = function (delay) {
+    var self = this;
+    this.locked = true;
+    setTimeout(function () { self.locked = false; self.idx++; self.run(); }, delay == null ? 420 : delay);
   };
 
   Runner.prototype.check = function (got) {
@@ -162,14 +177,16 @@
       if (this.awaiting === 'drill') {
         this.streak++;
         if (this.streak < this.need) { this.say(this.lang === 'hi' ? 'फिर से लिखो।' : 'Once more.'); return; }
-        this.queue.shift(); this.streak = 0; this.nextDrill(); return;
+        this.queue.shift(); this.streak = 0;
+        if (!this.queue.length) { this.advance(); return; }
+        this.nextDrill(); return;
       }
       if (this.awaiting === 'word') {
         this.word.pos++;
-        if (this.word.pos >= this.word.cells.length) { this.idx++; this.run(); return; }
+        if (this.word.pos >= this.word.cells.length) { this.advance(); return; }
         this.setWordTarget(); return;
       }
-      this.idx++; this.run();
+      this.advance();
       return;
     }
     this.stats.wrong++;
@@ -194,7 +211,12 @@
 
   Runner.prototype.setFeedback = function (text, kind) {
     if (!this.feedbackEl) return;
-    this.feedbackEl.textContent = text;
+    if (kind === 'good' && text) {
+      /* a tick that draws itself: the words still carry the meaning on their own */
+      this.feedbackEl.innerHTML = '<svg class="tick" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>' + '<span>' + text.replace(/[<&]/g, '') + '</span>';
+    } else {
+      this.feedbackEl.textContent = text;
+    }
     this.feedbackEl.className = 'feedback' + (kind ? ' ' + kind : '');
   };
 

@@ -18,7 +18,19 @@
 
 <header class="topbar">
   <a class="brand" href="#" id="brand-home">
-    <img src="logo.svg" alt="" width="40" height="40" class="brand-mark">
+    <svg class="brand-mark" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+      <rect width="40" height="40" rx="9" fill="#3a2bbd"/>
+      <g fill="none" stroke="#ffffff" stroke-opacity="0.34" stroke-width="1.6">
+        <circle cx="13.8" cy="11.6" r="3.6"/><circle cx="13.8" cy="20" r="3.6"/><circle cx="13.8" cy="28.4" r="3.6"/>
+        <circle cx="26.2" cy="11.6" r="3.6"/><circle cx="26.2" cy="20" r="3.6"/><circle cx="26.2" cy="28.4" r="3.6"/>
+      </g>
+      <circle class="lm" cx="13.8" cy="11.6" r="3.6" fill="#e08b3e"/>
+      <circle class="lm" cx="13.8" cy="28.4" r="3.6" fill="#e08b3e"/>
+      <circle class="lm" cx="13.8" cy="20" r="3.6" fill="#ffffff" fill-opacity="0.22"/>
+      <circle class="lm" cx="26.2" cy="11.6" r="3.6" fill="#ffffff" fill-opacity="0.22"/>
+      <circle class="lm" cx="26.2" cy="20" r="3.6" fill="#ffffff" fill-opacity="0.22"/>
+      <circle class="lm" cx="26.2" cy="28.4" r="3.6" fill="#ffffff" fill-opacity="0.22"/>
+    </svg>
     <span class="brand-text">
       <span class="brand-name" id="brand-name">Braille Kunj</span>
       <span class="brand-tag" id="brand-tag">Learn braille from the first dot</span>
@@ -34,17 +46,32 @@
 
   <section id="view-home" class="view">
     <div class="hero">
+      <p class="hero-eyebrow" id="hero-eyebrow">Accessible Tantra</p>
       <h1 class="hero-title" id="hero-title">Braille Kunj</h1>
-      <p class="hero-lede" id="home-lede">Learn braille from the first dot, on a computer or a phone, with speech. You do not need a teacher beside you.</p>
+      <p class="hero-line" id="home-lede">Braille from the first dot, in Hindi and English, out loud and on the screen.</p>
+      <p class="hero-sub" id="home-sub">For adults starting late, and for the teachers who teach them.</p>
       <div class="hero-actions">
         <button type="button" class="btn primary lg" data-go="learn" id="hero-start">Start learning</button>
         <button type="button" class="btn lg" data-go="translate" id="hero-translate">Translate text</button>
+      </div>
+      <div class="hero-cell" aria-hidden="true">
+        <div class="cv-wrap">
+          <div class="cv-cell">
+            <span class="cv-dot raised"><span class="cv-num">1</span></span>
+            <span class="cv-dot"><span class="cv-num">4</span></span>
+            <span class="cv-dot"><span class="cv-num">2</span></span>
+            <span class="cv-dot"><span class="cv-num">5</span></span>
+            <span class="cv-dot raised"><span class="cv-num">3</span></span>
+            <span class="cv-dot"><span class="cv-num">6</span></span>
+          </div>
+          <div class="cv-label"><span class="cv-char">क</span><span class="cv-sub" id="hero-cell-sub">dots 1 and 3</span></div>
+        </div>
       </div>
     </div>
 
     <div class="mode-card" id="mode-card">
       <h2 id="mode-title">How will you use this?</h2>
-      <p class="hint" id="mode-hint">It changes how much is spoken and how much is shown. You can change it later.</p>
+      <p class="mode-hint" id="mode-hint">It changes how much is spoken and how much is shown. You can change it later.</p>
       <div class="mode-options">
         <button type="button" class="mode-opt" data-mode="audio">
           <span class="mode-name" id="mode-audio">I listen</span>
@@ -57,26 +84,36 @@
       </div>
     </div>
 
+    <div class="strip">
+      <div class="strip-item"><span class="strip-num">35</span><span class="strip-label" id="strip-lessons">lessons, from the first dot to Grade 2</span></div>
+      <div class="strip-item"><span class="strip-num">5</span><span class="strip-label" id="strip-games">games that drill what you learned</span></div>
+      <div class="strip-item"><span class="strip-num">.brf</span><span class="strip-label" id="strip-brf">text to braille, ready for the embosser</span></div>
+    </div>
+
     <div class="cards">
       <button type="button" class="card" data-go="learn">
-        <svg class="card-icon" viewBox="0 0 24 40" width="18" height="30" aria-hidden="true"><circle cx="6" cy="6" r="3.4" fill="#22307a"/><circle cx="18" cy="6" r="3.4" fill="none" stroke="#cfc9bb" stroke-width="1.6"/><circle cx="6" cy="20" r="3.4" fill="none" stroke="#cfc9bb" stroke-width="1.6"/><circle cx="18" cy="20" r="3.4" fill="none" stroke="#cfc9bb" stroke-width="1.6"/><circle cx="6" cy="34" r="3.4" fill="none" stroke="#cfc9bb" stroke-width="1.6"/><circle cx="18" cy="34" r="3.4" fill="none" stroke="#cfc9bb" stroke-width="1.6"/></svg>
+        <span class="card-icon" aria-hidden="true"><i></i><i class="flat"></i><i></i><i class="flat"></i><i></i><i class="flat"></i></span>
         <span class="card-title" id="home-learn">Learn</span>
         <span class="card-sub" id="home-learn-sub">Lessons from zero</span>
-      </button>
-      <button type="button" class="card" data-go="translate">
-        <svg class="card-icon" viewBox="0 0 24 40" width="18" height="30" aria-hidden="true"><circle cx="6" cy="6" r="3.4" fill="none" stroke="#cfc9bb" stroke-width="1.6"/><circle cx="18" cy="6" r="3.4" fill="none" stroke="#cfc9bb" stroke-width="1.6"/><circle cx="6" cy="20" r="3.4" fill="#22307a"/><circle cx="18" cy="20" r="3.4" fill="#22307a"/><circle cx="6" cy="34" r="3.4" fill="none" stroke="#cfc9bb" stroke-width="1.6"/><circle cx="18" cy="34" r="3.4" fill="#22307a"/></svg>
-        <span class="card-title" id="home-translate">Translate</span>
-        <span class="card-sub" id="home-translate-sub">Text to braille, and a .brf file</span>
+        <span class="card-go" id="home-learn-go">Start with lesson 1</span>
       </button>
       <button type="button" class="card" data-go="games">
-        <svg class="card-icon" viewBox="0 0 24 40" width="18" height="30" aria-hidden="true"><circle cx="6" cy="6" r="3.4" fill="#22307a"/><circle cx="18" cy="6" r="3.4" fill="none" stroke="#cfc9bb" stroke-width="1.6"/><circle cx="6" cy="20" r="3.4" fill="#22307a"/><circle cx="18" cy="20" r="3.4" fill="none" stroke="#cfc9bb" stroke-width="1.6"/><circle cx="6" cy="34" r="3.4" fill="none" stroke="#cfc9bb" stroke-width="1.6"/><circle cx="18" cy="34" r="3.4" fill="#22307a"/></svg>
+        <span class="card-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
         <span class="card-title" id="home-games">Games</span>
         <span class="card-sub" id="home-games-sub">Practice what you learned</span>
+        <span class="card-go" id="home-games-go">Go to the game room</span>
+      </button>
+      <button type="button" class="card" data-go="translate">
+        <span class="card-icon" aria-hidden="true"><i></i><i></i><i class="flat"></i><i class="flat"></i><i class="flat"></i><i class="flat"></i></span>
+        <span class="card-title" id="home-translate">Translate</span>
+        <span class="card-sub" id="home-translate-sub">Text to braille, and a .brf file</span>
+        <span class="card-go" id="home-translate-go">Open the translator</span>
       </button>
       <button type="button" class="card" data-go="about">
-        <svg class="card-icon" viewBox="0 0 24 40" width="18" height="30" aria-hidden="true"><circle cx="6" cy="6" r="3.4" fill="none" stroke="#cfc9bb" stroke-width="1.6"/><circle cx="18" cy="6" r="3.4" fill="none" stroke="#cfc9bb" stroke-width="1.6"/><circle cx="6" cy="20" r="3.4" fill="#22307a"/><circle cx="18" cy="20" r="3.4" fill="none" stroke="#cfc9bb" stroke-width="1.6"/><circle cx="6" cy="34" r="3.4" fill="none" stroke="#cfc9bb" stroke-width="1.6"/><circle cx="18" cy="34" r="3.4" fill="none" stroke="#cfc9bb" stroke-width="1.6"/></svg>
+        <span class="card-icon" aria-hidden="true"><i class="flat"></i><i class="flat"></i><i class="flat"></i><i></i><i class="flat"></i><i class="flat"></i></span>
         <span class="card-title" id="home-about">About</span>
         <span class="card-sub" id="home-about-sub">How to use it, and what it does not do</span>
+        <span class="card-go" id="home-about-go">Read about it</span>
       </button>
     </div>
   </section>
@@ -94,8 +131,11 @@
 
   <section id="view-lesson" class="view" hidden>
     <div class="lesson-head">
-      <h2 id="lesson-name">Lesson</h2>
-      <p class="progress" id="lesson-progress"></p>
+      <div class="lesson-head-row">
+        <h2 id="lesson-name">Lesson</h2>
+        <p class="progress" id="lesson-progress"></p>
+      </div>
+      <div class="progressbar" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="lesson-bar-wrap"><i id="lesson-bar"></i></div>
     </div>
     <p class="voice-note" id="voice-note" hidden></p>
 
@@ -118,6 +158,20 @@
       <button type="button" class="btn" id="btn-show">Show cell</button>
       <button type="button" class="btn" id="btn-clear">Clear <kbd>Backspace</kbd></button>
     </div>
+    <div id="lesson-done" class="lesson-done" hidden>
+      <span class="bigtick" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 13l5 5L20 6" fill="none" stroke="#3a2bbd" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <div>
+        <h3 id="lesson-done-title">Lesson done</h3>
+        <p id="lesson-done-text"></p>
+        <div class="done-actions">
+          <button type="button" class="btn primary" id="btn-next-lesson">Next lesson</button>
+          <button type="button" class="btn" data-go="learn">All lessons</button>
+        </div>
+      </div>
+    </div>
+
     <div class="controls">
       <button type="button" class="btn back" data-go="learn">Back to lessons</button>
       <button type="button" class="btn back" data-go="home">Back to home</button>
@@ -152,7 +206,7 @@
   <section id="view-games" class="view" hidden>
     <h2 id="games-title">Game room</h2>
     <p class="hint" id="games-hint">Practice what you have learned. Every game works with the keyboard and with the phone.</p>
-    <div class="cards" id="game-list"></div>
+    <div class="game-grid" id="game-list"></div>
     <button type="button" class="btn back" data-go="home">Back to home</button>
   </section>
 
