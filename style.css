@@ -415,3 +415,46 @@ html[lang="hi"] .lesson-kicker{letter-spacing:.01em;text-transform:none;font-siz
 .more-options[open] summary{color:var(--ink)}
 /* in a lesson the page keeps only what the lesson needs */
 body.in-lesson .foot{display:none}
+
+/* ---------------- the braille keyboard ---------------- */
+.keyboard{display:flex;gap:14px;margin:16px 0 0;touch-action:none;user-select:none;-webkit-user-select:none}
+.chord-col{flex:1 1 0;display:flex;flex-direction:column;gap:12px}
+.key{position:relative;flex:1 1 0;min-height:88px;border-radius:20px;border:2px solid var(--line-strong);background:var(--surface);
+  color:var(--ink-soft);font:inherit;font-size:1.1rem;font-weight:800;cursor:pointer;touch-action:none;
+  box-shadow:inset 0 -3px 0 rgba(20,23,31,.10),0 1px 0 #fff;transition:background .08s ease,transform .06s ease,box-shadow .08s ease}
+.key .key-num{pointer-events:none}
+.key.on{background:var(--dot);border-color:var(--dot-lip);color:#fff;transform:translateY(2px);
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.28),inset 0 -2px 0 rgba(0,0,0,.25)}
+.instr-tools{display:flex;gap:8px;margin-top:12px}
+.btn.tiny{padding:8px 12px;min-height:40px;font-size:.86rem;font-weight:600}
+/* landscape on a phone: the whole lesson, all six keys and the options, on one screen */
+@media (orientation:landscape) and (max-height:560px){
+  .topbar{padding:2px 8px;min-height:0;gap:8px}
+  .brand-mark{width:28px;height:28px}
+  .brand-name{font-size:.9rem}
+  .brand-sub{display:none}
+  .lang-switch .btn,#btn-voice{min-height:32px;padding:3px 10px;font-size:.82rem}
+  .langs{padding:2px;gap:4px}
+  .langs .chip{min-height:28px;padding:2px 10px;font-size:.8rem;line-height:24px}
+  #view-lesson{padding:2px 10px 6px}
+  .instr{padding:6px 10px;margin:2px 0 0;border-radius:12px}
+  .instr-text{font-size:1rem;line-height:1.2}
+  .feedback{font-size:.78rem;margin-top:2px;padding:3px 6px}
+  .instr-tools{margin-top:4px;gap:6px}
+  .btn.speak{min-height:38px;padding:4px 14px;font-size:.9rem}
+  .btn.tiny{min-height:32px;padding:4px 8px;font-size:.76rem}
+  .keyboard{margin-top:4px;gap:6px 10px}
+  .key{min-height:42px;border-radius:12px}
+  .key .key-num{font-size:1.05rem}
+  .more-options{margin-top:4px}
+  .more-options > summary{font-size:.78rem;padding:2px 6px;min-height:0}
+}
+}
+@media (max-width:420px){
+  .keyboard{gap:10px}
+  .key{min-height:76px;border-radius:16px}
+}
+
+.btn.speak{min-height:56px;padding:12px 22px;font-size:1.05rem;font-weight:800;background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.speak:hover{background:var(--accent-strong);color:#fff}
+.instr-text[tabindex="-1"]:focus{outline:none}

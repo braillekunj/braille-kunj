@@ -136,23 +136,16 @@
   </section>
 
   <section id="view-lesson" class="view" hidden>
-    <div class="instr" id="instr-block" tabindex="0" role="region" aria-label="What to do now">
-      <p class="instr-kicker" id="instr-kicker">What to do now</p>
-      <h1 class="instr-text" id="prompt" aria-live="polite"></h1>
-      <p class="instr-more" id="instr-more"></p>
-      <p class="feedback" id="feedback" aria-live="assertive"></p>
-      <button type="button" class="btn instr-repeat" id="btn-instr-repeat">Say it again</button>
+    <div class="instr" id="instr-block" role="region" aria-label="What to do now">
+      <h1 class="instr-text" id="prompt" tabindex="-1"></h1>
+      <p class="feedback" id="feedback" aria-live="polite" aria-atomic="true"></p>
+      <div class="instr-tools">
+        <button type="button" class="btn speak" id="btn-instr-repeat">Speak</button>
+        <button type="button" class="btn tiny" id="btn-clear">Clear</button>
+      </div>
     </div>
 
-    <div class="cell" id="cell" role="group" aria-label="Braille cell, six dots"></div>
-    <button type="button" class="btn primary wide" id="btn-enter">Enter cell</button>
-    <p class="next-preview" id="next-preview"></p>
-
-    <div class="row2">
-      <button type="button" class="btn" id="btn-show" hidden>Show the answer</button>
-      <button type="button" class="btn" id="btn-clear">Clear</button>
-    </div>
-    <div id="cellview" class="cellview" hidden></div>
+    <div class="keyboard" id="cell" role="group" aria-label="Braille keyboard, dots 1 2 3 on the left and 4 5 6 on the right"></div>
 
     <div id="lesson-done" class="lesson-done" hidden>
       <span class="bigtick" aria-hidden="true">
@@ -268,6 +261,7 @@
 <script src="js/english.js"></script>
 <script src="js/speech.js"></script>
 <script src="js/braille.js"></script>
+<script src="js/chord.js"></script>
 <script src="js/cellview.js"></script>
 <script src="js/lessons.js"></script>
 <script src="js/lessons-en.js"></script>

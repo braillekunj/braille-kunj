@@ -17,7 +17,9 @@
       translate: 'Translate', translateSub: 'Text to braille, and a .brf file',
       games: 'Games', gamesSub: 'Practice what you learned',
       about: 'About', aboutSub: 'How to use it, and what it does not do',
-      instrKicker: 'What to do now',
+      instrKicker: 'What to do now', speak: 'Speak',
+      touchNote: 'Screen reader off: hold the keys together, and the letter is spoken as you lift your fingers.',
+      touchNote2: 'Screen reader on: tap the dots one at a time; the cell enters itself after a moment.',
       voiceOn: 'App voice on', voiceOff: 'App voice off', voiceShort: 'Voice', moreOptions: 'More options',
       voiceOnAria: 'App voice is on. Press to turn the app voice off.', voiceOffAria: 'App voice is off. Press to turn the app voice on.', sayAgain: 'Say it again', showAnswer: 'Show the answer',
       startHere: 'Start here', pathHint: 'Work down the list. Each lesson only uses the cells from the ones above it.',
@@ -61,7 +63,9 @@
       translate: 'अनुवाद', translateSub: 'टेक्स्ट से ब्रैल, और .brf फ़ाइल',
       games: 'खेल', gamesSub: 'जो सीखा है उसका अभ्यास',
       about: 'परिचय', aboutSub: 'कैसे इस्तेमाल करें, और यह क्या नहीं करता',
-      instrKicker: 'अब क्या करना है',
+      instrKicker: 'अब क्या करना है', speak: 'सुनाओ',
+      touchNote: 'स्क्रीन रीडर बंद: कुंजियाँ एक साथ दबाओ, उंगलियाँ उठाते ही अक्षर बोला जाता है।',
+      touchNote2: 'स्क्रीन रीडर चालू: बिंदु एक-एक करके दबाओ, थोड़ी देर में सेल स्वयं दर्ज हो जाती है।',
       voiceOn: 'आवाज़ चालू', voiceOff: 'आवाज़ बंد', voiceShort: 'आवाज़', moreOptions: 'और विकल्प',
       voiceOnAria: 'आवाज़ चालू है। बंद करने के लिए दबाएँ।', voiceOffAria: 'आवाज़ बंद है। चालू करने के लिए दबाएँ।', sayAgain: 'फिर से सुनें', showAnswer: 'जवाब दिखाएँ',
       startHere: 'यहीं से शुरू', pathHint: 'सूची में ऊपर से नीचे चलें। हर पाठ में सिर्फ़़ वही सेल आती हैं जो ऊपर के पाठों में आई हैं।',
@@ -145,10 +149,10 @@
     if ($('btn-read-home')) $('btn-read-home').textContent = t('readPage');
     if ($('instr-kicker')) $('instr-kicker').textContent = t('instrKicker');
     if ($('instr-block')) $('instr-block').setAttribute('aria-label', t('instrKicker'));
-    if ($('btn-instr-repeat')) $('btn-instr-repeat').textContent = t('sayAgain');
+    if ($('btn-instr-repeat')) $('btn-instr-repeat').textContent = t('speak');
     if (input && input._paint) input._paint();
     setVoice(global.Speech ? global.Speech.enabled : true);
-    if ($('btn-show')) $('btn-show').textContent = t('showAnswer');
+
     if ($('options-summary')) $('options-summary').textContent = t('moreOptions');
     var nLessons = flatLessons().length, nGames = (global.GameRoom && global.GameRoom.list ? global.GameRoom.list.length : 0);
     if ($('strip-num-lessons')) $('strip-num-lessons').textContent = String(nLessons);
@@ -169,7 +173,7 @@
     });
     if ($('btn-game-back')) $('btn-game-back').textContent = t('backGames');
     if ($('key-hint')) $('key-hint').textContent = t('keyHint');
-    $('btn-enter').textContent = t('enter');
+
     $('tr-title').textContent = t('trTitle'); $('tr-label').textContent = t('trLabel');
     $('tr-go').textContent = t('trGo'); $('tr-brf').textContent = t('trBrf');
     $('tr-brf-label').textContent = t('trSize'); $('tr-note').textContent = t('trNote');
@@ -210,8 +214,6 @@
 
   /* The buttons say in words what they will do, not only what they look like. */
   function labelEnter(dots) {
-    var show = $('btn-show');
-    if (show) show.hidden = !!dots;
     var b = $('btn-enter');
     if (!b) return;
     var hi = state.lang === 'hi';
@@ -439,14 +441,14 @@
     var desc = (BK.description || {})[state.lang] || '';
     body.innerHTML = hi ? [
       '<p>' + desc + '</p>',
-      '<p>कंप्यूटर पर छह बिंदु S D F J K L से बनते हैं, फिर Enter। फ़ोन पर बिंदुओं को छुएँ, फिर Enter दबाएँ। हर जवाब पर तुरंत आवाज़ में बताया जाता है कि क्या सही था और क्या नहीं।</p>',
+      '<p>फ़ोन पर जो कुंजियाँ चाहिए वे दबाकर उंगलियाँ उठाएँ: दो या ज़्यादा बिंदु साथ दबे हों तो उंगली उठते ही अक्षर पढ़ा जाता है। एक अकेला बिंदु थोड़ा रुककर स्वयं पढ़ा जाता है, ताकि स्क्रीन रीडर से एक-एक बिंदु बनाया जा सके। कंप्यूटर पर 1 से 6 अंक दबाकर आखिरी छोड़ें। स्क्रीन रीडर के साथ S D F J K L भी वही करते हैं।</p>',
       '<p>पाठ तब तक आगे नहीं बढ़ता जब तक आपको बिंदु न आ जाएँ। हर सेल दो बार लगातार सही लिखना पड़ता है।</p>',
       '<p>' + standards + '</p>',
       '<p>' + status + '</p>',
       '<p>आवाज़ आपके ब्राउज़र और सिस्टम से आती है, इसलिए हिंदी आवाज़ सिस्टम में जोड़नी पड़ सकती है।</p>'
     ].join('') : [
       '<p>' + desc + '</p>',
-      '<p>On a computer the six dots are S D F J K L, then Enter. On a phone, tap the dots, then press Enter. Every answer is answered at once in speech, with what was right and what was not.</p>',
+      '<p>On a phone, hold the keys you want and lift your fingers: a chord of two or more dots is read as soon as you let go. A single dot waits a moment, then reads itself, so a screen reader user can build a cell one dot at a time. On a computer, hold the number keys 1 to 6 and release the last one. On a computer with a screen reader, S D F J K L do the same thing.</p>',
       '<p>A lesson does not move on until you have the cells. Each cell has to be written correctly twice in a row.</p>',
       '<p>' + standards + '</p>',
       '<p>' + status + '</p>',
@@ -521,23 +523,16 @@
     var savedVoice = store('bc.voice');
     if (savedVoice === false || state.mode === 'screenreader') setVoice(false);
 
-    input = new global.BrailleInput($('cell'), {
+    input = new global.ChordInput($('cell'), {
+      onCommit: function (dots) { if (runner) runner.submitChord(dots); },
       dotLabel: function (d, on) {
         return state.lang === 'hi'
           ? 'बिंदु ' + d + (on ? ', दबा हुआ' : ', नहीं दबा')
           : 'Dot ' + d + (on ? ', up' : ', not pressed');
       },
-      onSubmit: function () { runner.press(); },
-      onRepeat: function () { runner.repeat(); },
-      onClear: function () {},
-      onChange: function (d, on, dots) {
-        var el = $('typed');
-        if (el) el.textContent = dots ? (state.lang === 'hi' ? 'बिंदु ' + dots.split('').join(' ') : 'dots ' + dots.split('').join(' ')) : '';
-        labelEnter(dots);
-      },
-      onEscape: function () { show('learn'); input.enable(false); }
+      onChange: function (dots) { labelEnter(dots); }
     });
-    cellView = new global.CellView($('cellview'), { caption: t('theCell') });
+    cellView = $('cellview') ? new global.CellView($('cellview'), { caption: t('theCell') }) : null;
     gameInput = new global.BrailleInput($('game-cell'), {
       onSubmit: function (v) { if (gameHost) gameHost.onCell ? gameHost.onCell(v) : null; },
       onRepeat: function () {},
@@ -547,7 +542,7 @@
     gameCellView = new global.CellView($('game-cellview'), { caption: t('theCell') });
     runner = new global.LessonRunner({
       promptEl: $('prompt'), feedbackEl: $('feedback'), typedEl: $('typed'), progressEl: $('lesson-progress'),
-      input: input, cellView: cellView, instrEl: $('instr-block'), moreEl: $('instr-more'), nextEl: $('next-preview'),
+      input: input, cellView: cellView, instrEl: $('prompt'), moreEl: $('instr-more'), nextEl: $('next-preview'),
       onStep: function (i, n) { setBar(n ? (i / n) * 100 : 0); },
       onFinish: function (les) { markDone(les.id); renderLessons(); setBar(100); showLessonDone(les); }
     });
@@ -570,9 +565,13 @@
     $('lang-en').addEventListener('click', function () { switchLang('en'); });
     if ($('btn-repeat')) $('btn-repeat').addEventListener('click', function () { runner.sayInstruction(); });
     if ($('btn-instr-repeat')) $('btn-instr-repeat').addEventListener('click', function () { runner.sayInstruction(); });
-    if ($('btn-show')) $('btn-show').addEventListener('click', function () { runner.showCell(); });
-    $('btn-clear').addEventListener('click', function () { input.clear(true); });
-    $('btn-enter').addEventListener('click', function () { runner.press(); });
+
+    if ($('btn-clear')) $('btn-clear').addEventListener('click', function () {
+      var had = input && input.value ? input.value() : '';
+      input.clear();
+      if (!had && state.view === 'lesson' && runner && runner.clearNote) runner.clearNote();
+    });
+
     $('btn-game-enter').addEventListener('click', function () { if (gameInput) gameInput.submit(); });
     $('btn-game-clear').addEventListener('click', function () { if (gameInput) gameInput.clear(true); });
     $('btn-game-repeat').addEventListener('click', function () { if (gameHost && gameHost.repeat) gameHost.repeat(); });

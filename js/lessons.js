@@ -54,16 +54,18 @@
     this.global = {};
     this.word = null;
     this.buildLookup(lang);
+    this.locked = false;
+    if (this.feedbackEl) { this.feedbackEl.textContent = ''; this.feedbackEl.className = 'feedback'; }
     this.input.enable(true);
     this.run();
   };
 
   /* One instruction per step: the sentence goes in the block at the top, it is spoken,
      and the block takes focus so a screen reader reads it even if speech is blocked. */
-  Runner.prototype.setInstruction = function (text, more) {
-    this.lastInstruction = (text || '') + (more ? ' ' + more : '');
+  Runner.prototype.setInstruction = function (text, spoken) {
+    this.lastInstruction = spoken || text || '';
     if (this.promptEl) this.promptEl.textContent = text || '';
-    if (this.moreEl) this.moreEl.textContent = more || '';
+    if (this.moreEl) this.moreEl.textContent = '';
     this.updateNext();
     if (this.instrEl && this.instrEl.focus) {
       try { this.instrEl.focus({ preventScroll: true }); } catch (e) { this.instrEl.focus(); }
@@ -138,9 +140,10 @@
     this.idx++; this.run();
   };
 
+  /* The outcome line stays put when the next step starts: it is the record of what just
+     happened, and the screen reader has to be able to finish saying it. */
   Runner.prototype.clearStage = function () {
     if (this.typedEl) this.typedEl.textContent = '';
-    this.setFeedback('', '');
   };
 
 
@@ -168,14 +171,24 @@
     return hi ? keyList + ' \u0926\u092c\u093e\u0910\u0902, \u092b\u093f\u0930 Enter\u0964' : 'Press ' + keyList + ', then Enter.';
   };
 
+  /* A step with nothing to press moves on by itself once it has been said. */
   Runner.prototype.sayStep = function (step) {
+    var self = this;
     this.awaiting = 'say';
     this.expected = null;
     this.clearStage();
     if (this.cellView) this.cellView.hide();
-    var cue = this.lang === 'hi' ? 'आगे बढ़ने के लिए Enter दबाएँ।' : 'Press Enter to go on.';
-    this.setInstruction(this.t(step.text), cue);
-    this.say(this.t(step.text) + ' ' + cue);
+    var text = this.t(step.text);
+    /* the block on screen stays short; the whole sentence is what gets spoken */
+    this.setInstruction(step.short ? this.t(step.short) : text, text);
+    if (this._sayTimer) clearTimeout(this._sayTimer);
+    function go() {
+      if (self._sayTimer) { clearTimeout(self._sayTimer); self._sayTimer = null; }
+      if (self.awaiting === 'say') { self.idx++; self.run(); }
+    }
+    /* move on when the spoken line ends; a fallback in case the device never speaks */
+    this.say(text, { onend: go });
+    this._sayTimer = setTimeout(go, Math.min(5000, 1400 + text.split(/\s+/).length * 140));
   };
 
   Runner.prototype.learnStep = function (step) {
@@ -186,15 +199,12 @@
     var dots = global.BrailleUtil.speakDots(step.dots, this.lang);
     this.clearStage();
     if (this.cellView) this.cellView.hide();
-    var headline = this.t(step.prompt) || (this.lang === 'hi' ? name + ' लिखो' : 'Write ' + name);
-    var more;
-    if (step.say) {
-      more = this.t(step.say);
-    } else {
-      more = (this.lang === 'hi' ? 'इसके बिंदु: ' + dots + '। ' : 'Its dots: ' + dots + '. ') + this.cue(step.dots);
-    }
-    this.setInstruction(headline, more);
-    this.say(headline + ' ' + more);
+    var headline = this.t(step.prompt) || (this.lang === 'hi' ? 'बिंदु ' + dots + ' दबाओ' : 'Press dots ' + dots);
+    var more = step.say ? this.t(step.say) : '';
+    /* the block on screen carries the instruction; the voice adds the letter, without
+       reading the same sentence twice */
+    this.setInstruction(headline, more || headline);
+    this.say(more || headline);
   };
 
   Runner.prototype.drillStep = function (step) {
@@ -240,6 +250,15 @@
     this.say(headline + ' ' + more);
   };
 
+  /* A chord from the braille keyboard. On a step with nothing to write it moves on. */
+  Runner.prototype.submitChord = function (dots) {
+    if (this._sayTimer) { clearTimeout(this._sayTimer); this._sayTimer = null; }
+    if (this.locked) { return; }
+    if (this.awaiting === 'say') { this.idx++; this.run(); return; }
+    if (!dots) return;
+    this.check(dots);
+  };
+
   Runner.prototype.press = function () {
     if (this.locked) { this.skipAhead(); return; }
     if (this.awaiting === 'say') { this.idx++; this.run(); return; }
@@ -270,7 +289,10 @@
     if (got === want) {
       this.stats.right++;
       var p = PRAISE[this.lang === 'hi' ? 'hi' : 'en'];
-      this.setFeedback(p[Math.floor(Math.random() * p.length)], 'good');
+      var praise = p[Math.floor(Math.random() * p.length)];
+      /* the outcome is mirrored in words: the letter that was just built */
+      var named = this.lookup[want] || '';
+      this.setFeedback(praise + (named ? (this.lang === 'hi' ? ' \u092f\u0939 ' + named + ' \u0939\u0948\u0964' : ' That is ' + named + '.') : ''), 'good');
       this.input.clear();
       if (this.mode !== 'screenreader' && this.cellView) {
         this.cellView.show(want, this.lookup[want] || '', this.lang === 'hi' ? 'बिंदु ' + global.BrailleUtil.speakDots(want, 'hi') : 'dots ' + global.BrailleUtil.speakDots(want, 'en'));
@@ -287,7 +309,10 @@
         if (this.word.pos >= this.word.cells.length) { this.advance(); return; }
         this.setWordTarget(); return;
       }
-      this.advance();
+      /* let the outcome be heard before the next instruction takes focus */
+      var self = this;
+      this.locked = true;
+      setTimeout(function () { self.locked = false; self.advance(); }, 550);
       return;
     }
     this.stats.wrong++;
@@ -319,6 +344,13 @@
       this.feedbackEl.textContent = text;
     }
     this.feedbackEl.className = 'feedback' + (kind ? ' ' + kind : '');
+  };
+
+  /* Nothing was pressed: say so, in the live region and out loud. */
+  Runner.prototype.clearNote = function () {
+    var msg = this.lang === 'hi' ? '\u0915\u094b\u0908 \u092c\u093f\u0902\u0926\u0941 \u0928\u0939\u0940\u0902 \u0926\u092c\u093e\u0964' : 'No dots pressed.';
+    this.setFeedback(msg, 'info');
+    this.sayNow(msg);
   };
 
   /* Repeat is always the same sentence, word for word. */

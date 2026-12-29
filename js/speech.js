@@ -43,17 +43,32 @@
     return S.voices.map(function (v) { return v.name + ' (' + v.lang + ')'; });
   };
 
-  /* Call from inside a real click or key handler: iOS refuses speech it cannot trace to a gesture. */
+  /* iOS Safari only speaks if the first utterance starts inside a real gesture.
+     Prime with a nearly silent one; afterwards the session stays unlocked until the tab is hidden. */
   S.unlock = function () {
     if (!S.supported || S.unlocked) return;
     S.unlocked = true;
     try {
-      var u = new global.SpeechSynthesisUtterance(' ');
-      u.volume = 0; u.rate = 1;
+      var u = new global.SpeechSynthesisUtterance('.');
+      u.volume = 0.01; u.rate = 1.4;
+      u.onend = function () { S._primed = true; };
       global.speechSynthesis.speak(u);
-      global.speechSynthesis.cancel();
+      S._primed = true;
     } catch (e) {}
+    refresh();
   };
+
+  /* iOS drops the unlock when the page goes to the background: prime again on return. */
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') { S.unlocked = false; refresh(); }
+  });
+  /* the first gesture of any kind primes it, whatever the learner touched */
+  ['pointerup', 'touchend', 'click', 'keyup'].forEach(function (ev) {
+    document.addEventListener(ev, function () { S.unlock(); }, { capture: true, passive: true });
+  });
+
+  /* iOS sometimes swallows the utterance that follows cancel(); a short beat fixes it. */
+  S.speakAfterCancel = function (fn) { setTimeout(fn, 60); };
 
   S.cancel = function () {
     S._queue = []; S._busy = false; S.speaking = false;
@@ -61,7 +76,8 @@
   };
 
   function chunk(text) {
-    var out = [], parts = String(text).split(/(?<=[.!?।])\s+/), i, s;
+    /* no look-behind: older Safari fails to parse the file at all if it sees one */
+    var out = [], parts = String(text).replace(/([.!?\u0964])\s+/g, '$1\u0001').split('\u0001'), i, s;
     for (i = 0; i < parts.length; i++) {
       s = parts[i].trim();
       if (!s) continue;
@@ -72,6 +88,7 @@
   }
 
   function pump() {
+    if (!S.voices.length) refresh();
     if (S._busy || !S._queue.length) return;
     if (!S.enabled || !S.supported) { S._queue = []; return; }
     var item = S._queue.shift();
@@ -100,7 +117,12 @@
     pump();
   };
 
-  S.sayNow = function (text, opts) { opts = opts || {}; opts.interrupt = true; S.say(text, opts); };
+  S.sayNow = function (text, opts) {
+    opts = opts || {};
+    if (!S.enabled || !S.supported || !text) { if (opts.onend) opts.onend(); return; }
+    S.cancel();
+    S.speakAfterCancel(function () { S.say(text, opts); });
+  };
 
   if (S.supported) {
     refresh();

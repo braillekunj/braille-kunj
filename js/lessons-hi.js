@@ -2,154 +2,39 @@ window.LESSONS_HI = [
  {
   "id": "hi1",
   "title": {
-   "en": "The cell: six dots, two columns",
-   "hi": "सेल: छह बिंदु, दो कतारें"
+   "hi": "कुंजी: छह बिंदु, एक साथ",
+   "en": "The keys: six dots, pressed together"
+  },
+  "about": {
+   "hi": "दो कतारें, और एक साथ दबाना। पहला पाठ: बिंदु 1, फिर 1 और 4, 1 और 2, और अपने हाथ से बने अक्षर।",
+   "en": "Two columns, and pressing together. Dot 1, then 1 and 4, 1 and 2, ending in letters made by hand."
   },
   "steps": [
+   {
+    "type": "say",
+    "text": {
+     "hi": "सेल में छह बिंदु हैं। बाईं तरफ़ ऊपर से नीचे 1 2 3, दाईं तरफ़ 4 5 6। बिंदु एक साथ दबाए जाते हैं।",
+     "en": "A cell has six dots. Left column 1 2 3, right column 4 5 6. Dots are pressed together."
+    },
+    "short": {
+     "hi": "छह बिंदु, दो कतारें",
+     "en": "Six dots, two columns"
+    },
+   },
    {
     "type": "learn",
     "dots": "1",
     "name": {
-     "en": "dot one",
-     "hi": "बिंदु 1"
-    },
-    "cellLabel": {
-     "en": "dot one",
-     "hi": "बिंदु 1"
+     "en": "अ",
+     "hi": "अ"
     },
     "prompt": {
-     "en": "A braille cell has six dots: three on the left, three on the right. Dot 1 is the top left. Press the button called dot 1.",
-     "hi": "ब्रैल सेल में छह बिंदु हैं: बाईं तरफ़ तीन, दाईं तरफ़ तीन। बिंदु 1 सबसे ऊपर बाईं तरफ़ है। \"बिंदु 1\" नाम का बटन दबाएँ।"
+     "hi": "1 दबाओ",
+     "en": "Press 1"
     },
     "say": {
-     "en": "The left column is 1 2 3 from the top; the right column is 4 5 6.",
-     "hi": "बाईं कतार ऊपर से नीचे 1 2 3, दाईं कतार 4 5 6।"
-    },
-    "guided": true
-   },
-   {
-    "type": "learn",
-    "dots": "2",
-    "name": {
-     "en": "dot two",
-     "hi": "बिंदु 2"
-    },
-    "cellLabel": {
-     "en": "dot two",
-     "hi": "बिंदु 2"
-    },
-    "prompt": {
-     "en": "Press the button called dot two",
-     "hi": "\"बिंदु 2\" नाम का बटन दबाएँ"
-    },
-    "say": {
-     "en": "Dot two, middle left.",
-     "hi": "बिंदु 2, बीच में बाईं तरफ़।"
-    },
-    "guided": true
-   },
-   {
-    "type": "learn",
-    "dots": "3",
-    "name": {
-     "en": "dot three",
-     "hi": "बिंदु 3"
-    },
-    "cellLabel": {
-     "en": "dot three",
-     "hi": "बिंदु 3"
-    },
-    "prompt": {
-     "en": "Press the button called dot three",
-     "hi": "\"बिंदु 3\" नाम का बटन दबाएँ"
-    },
-    "say": {
-     "en": "Dot three, bottom left.",
-     "hi": "बिंदु 3, सबसे नीचे बाईं तरफ़।"
-    },
-    "guided": true
-   },
-   {
-    "type": "learn",
-    "dots": "4",
-    "name": {
-     "en": "dot four",
-     "hi": "बिंदु 4"
-    },
-    "cellLabel": {
-     "en": "dot four",
-     "hi": "बिंदु 4"
-    },
-    "prompt": {
-     "en": "Press the button called dot four",
-     "hi": "\"बिंदु 4\" नाम का बटन दबाएँ"
-    },
-    "say": {
-     "en": "Dot four, top right.",
-     "hi": "बिंदु 4, सबसे ऊपर दाईं तरफ़।"
-    },
-    "guided": true
-   },
-   {
-    "type": "learn",
-    "dots": "5",
-    "name": {
-     "en": "dot five",
-     "hi": "बिंदु 5"
-    },
-    "cellLabel": {
-     "en": "dot five",
-     "hi": "बिंदु 5"
-    },
-    "prompt": {
-     "en": "Press the button called dot five",
-     "hi": "\"बिंदु 5\" नाम का बटन दबाएँ"
-    },
-    "say": {
-     "en": "Dot five, middle right.",
-     "hi": "बिंदु 5, बीच में दाईं तरफ़।"
-    },
-    "guided": true
-   },
-   {
-    "type": "learn",
-    "dots": "6",
-    "name": {
-     "en": "dot six",
-     "hi": "बिंदु 6"
-    },
-    "cellLabel": {
-     "en": "dot six",
-     "hi": "बिंदु 6"
-    },
-    "prompt": {
-     "en": "Press the button called dot six",
-     "hi": "\"बिंदु 6\" नाम का बटन दबाएँ"
-    },
-    "say": {
-     "en": "Dot six, bottom right.",
-     "hi": "बिंदु 6, सबसे नीचे दाईं तरफ़।"
-    },
-    "guided": true
-   },
-   {
-    "type": "learn",
-    "dots": "12",
-    "name": {
-     "en": "dots one and two",
-     "hi": "बिंदु 1 और 2"
-    },
-    "cellLabel": {
-     "en": "dots one and two",
-     "hi": "बिंदु 1 और 2"
-    },
-    "prompt": {
-     "en": "Press dots one and two together",
-     "hi": "बिंदु 1 और 2 एक साथ दबाएँ"
-    },
-    "say": {
-     "en": "Now one and two, both on the left.",
-     "hi": "अब 1 और 2, दोनों बाईं तरफ़।"
+     "hi": "बिंदु 1 अकेला। यह अ है।",
+     "en": "Dot 1 alone. That is अ."
     },
     "guided": true
    },
@@ -157,77 +42,82 @@ window.LESSONS_HI = [
     "type": "learn",
     "dots": "14",
     "name": {
-     "en": "dots one and four",
-     "hi": "बिंदु 1 और 4"
-    },
-    "cellLabel": {
-     "en": "dots one and four",
-     "hi": "बिंदु 1 और 4"
+     "en": "च",
+     "hi": "च"
     },
     "prompt": {
-     "en": "Press dots one and four together",
-     "hi": "बिंदु 1 और 4 एक साथ दबाएँ"
+     "hi": "1 और 4 साथ",
+     "en": "1 and 4 together"
     },
     "say": {
-     "en": "Now one and four, the two top dots.",
-     "hi": "अब 1 और 4, दोनों ऊपर के बिंदु।"
+     "hi": "1 और 4 साथ में। यह च है।",
+     "en": "1 and 4 together. That is च."
     },
     "guided": true
    },
    {
     "type": "learn",
-    "dots": "25",
+    "dots": "12",
     "name": {
-     "en": "dots two and five",
-     "hi": "बिंदु 2 और 5"
-    },
-    "cellLabel": {
-     "en": "dots two and five",
-     "hi": "बिंदु 2 और 5"
+     "en": "ब",
+     "hi": "ब"
     },
     "prompt": {
-     "en": "Press dots two and five together",
-     "hi": "बिंदु 2 और 5 एक साथ दबाएँ"
+     "hi": "1 और 2 साथ",
+     "en": "1 and 2 together"
     },
     "say": {
-     "en": "Now two and five, the two middle dots.",
-     "hi": "अब 2 और 5, दोनों बीच के बिंदु।"
+     "hi": "1 और 2 साथ में। यह ब है।",
+     "en": "1 and 2 together. That is ब."
     },
     "guided": true
    },
    {
     "type": "learn",
-    "dots": "36",
+    "dots": "245",
     "name": {
-     "en": "dots three and six",
-     "hi": "बिंदु 3 और 6"
-    },
-    "cellLabel": {
-     "en": "dots three and six",
-     "hi": "बिंदु 3 और 6"
+     "en": "ज",
+     "hi": "ज"
     },
     "prompt": {
-     "en": "Press dots three and six together",
-     "hi": "बिंदु 3 और 6 एक साथ दबाएँ"
+     "hi": "2 4 5 साथ",
+     "en": "2 4 5 together"
     },
     "say": {
-     "en": "Now three and six, the two bottom dots.",
-     "hi": "अब 3 और 6, दोनों नीचे के बिंदु।"
+     "hi": "2, 4 और 5 साथ में। यह ज है।",
+     "en": "2, 4 and 5 together. That is ज."
+    },
+    "guided": true
+   },
+   {
+    "type": "learn",
+    "dots": "13",
+    "name": {
+     "en": "क",
+     "hi": "क"
+    },
+    "prompt": {
+     "hi": "1 और 3 साथ",
+     "en": "1 and 3 together"
+    },
+    "say": {
+     "hi": "1 और 3 साथ में। यह क है।",
+     "en": "1 and 3 together. That is क."
     },
     "guided": true
    },
    {
     "type": "say",
     "text": {
-     "en": "You have found all six dots and a few pairs. The next lesson brings the first letters, and each letter comes with its dots.",
-     "hi": "आपने सेल के छहों बिंदु और कुछ जोड़े ढूँढ लिए। अगले पाठ में पहले अक्षर आएँगे, और हर अक्षर के साथ उसके बिंदु बताए जाएँगे।"
-    }
+     "hi": "आपने अपने हाथ से अ, च, ब, ज और क लिखे। अगले पाठ में और अक्षर आएँगे।",
+     "en": "You made अ, च, ब, ज and क with your own hands. More letters in the next lesson."
+    },
+    "short": {
+     "hi": "अ, च, ब, ज, क — आपने खुद लिखे",
+     "en": "a, c, b, j, k — made by hand"
+    },
    }
-  ],
-  "about": {
-   "en": "What a braille cell is, where the six dots sit, and how to press them one at a time and in pairs. No letters yet.",
-   "hi": "ब्रैल सेल क्या है, छह बिंदु कहाँ होते हैं, और उन्हें एक-एक और जोड़े में कैसे दबाएँ। अभी कोई अक्षर नहीं।"
-  }
+  ]
  },
  {
   "id": "hi1b",
