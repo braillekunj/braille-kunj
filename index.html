@@ -138,12 +138,17 @@
   <section id="view-lesson" class="view" hidden>
     <div class="instr" id="instr-block" role="region" aria-label="What to do now">
       <h1 class="instr-text" id="prompt" tabindex="-1"></h1>
-      <p class="feedback" id="feedback" aria-live="polite" aria-atomic="true"></p>
+      <!-- the outcome line is seen, not announced: #cell-status does the announcing, so a
+           sentence that was spoken is never also pushed through a live region -->
+      <p class="feedback" id="feedback"></p>
       <div class="instr-tools">
         <button type="button" class="btn speak" id="btn-instr-repeat">Speak</button>
         <button type="button" class="btn tiny" id="btn-clear">Clear</button>
       </div>
     </div>
+
+    <p class="sr-only" id="key-status" aria-live="polite" aria-atomic="true"></p>
+    <p class="sr-only" id="cell-status" role="status" aria-live="assertive" aria-atomic="true"></p>
 
     <div class="keyboard" id="cell" role="group" aria-label="Braille keyboard, dots 1 2 3 on the left and 4 5 6 on the right"></div>
 

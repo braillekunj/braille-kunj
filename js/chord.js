@@ -13,6 +13,7 @@
     this.onCommit = opts.onCommit || function () {};
     this.onChange = opts.onChange || function () {};
     this.onPress = opts.onPress || function () {};
+    this.onAnnounce = opts.onAnnounce || function () {};
     this.dotLabel = opts.dotLabel || function (d, on) { return 'Dot ' + d + (on ? ', pressed' : ', not pressed'); };
     this.enabled = true;
     this.set = {};
@@ -85,6 +86,7 @@
     if (this.set[d]) { this._offOnUp = this._offOnUp || {}; this._offOnUp[ev.pointerId] = true; }
     else { this.set[d] = true; this.onPress(d); }
     this._paint();
+    if (this.set[d]) this.onAnnounce(d, true);
   };
 
   ChordInput.prototype._leave = function (ev) {
@@ -100,6 +102,7 @@
       delete this._offOnUp[ev.pointerId];
       delete this.set[d];
       this._paint();
+      this.onAnnounce(d, false);
     }
     var left = Object.keys(this.pointers).length;
     if (left === 0) this._settle();
@@ -111,8 +114,10 @@
     if (Date.now() - this._lastPointer < 700) return;   /* already handled by the touch path */
     ev.preventDefault();
     this._clearTimer();
-    if (this.set[d]) delete this.set[d]; else this.set[d] = true;
+    var on = !this.set[d];
+    if (on) this.set[d] = true; else delete this.set[d];
     this._paint();
+    this.onAnnounce(d, on);
     if (!this.value()) return;
     this._arm();
   };
@@ -120,28 +125,29 @@
   ChordInput.prototype._settle = function () {
     var v = this.value();
     if (!v) return;
-    if (v.length >= 2) { this.commit(); return; }   /* a chord commits the moment the fingers lift */
+    if (v.length >= 2) { this.commit(false); return; }   /* a chord commits the moment the fingers lift */
     this._arm();                                     /* one dot waits a beat, then commits */
   };
 
   ChordInput.prototype._arm = function () {
     var self = this;
     this._clearTimer();
-    this._timer = setTimeout(function () { self._timer = null; self.commit(); }, PAUSE);
+    this._timer = setTimeout(function () { self._timer = null; self.commit(true); }, PAUSE);
   };
 
   ChordInput.prototype._clearTimer = function () {
     if (this._timer) { clearTimeout(this._timer); this._timer = null; }
   };
 
-  ChordInput.prototype.commit = function () {
+  /* fromTimer says the cell came out of the single-dot pause, which iOS will not let speak */
+  ChordInput.prototype.commit = function (fromTimer) {
     if (!this.enabled) return;
     this._clearTimer();
     var v = this.value();
     if (!v) return;
     this.set = {};
     this._paint();
-    this.onCommit(v);
+    this.onCommit(v, { fromTimer: !!fromTimer });
   };
 
   /* the laptop path: hold number keys, release the last one to commit */
@@ -168,7 +174,7 @@
       if (k < '1' || k > '6') return;
       if (self.keys[k]) self.keys[k].dataset.held = '0';
       var held = Object.keys(self.keys).filter(function (d) { return self.keys[d].dataset.held === '1'; });
-      if (!held.length) self.commit();
+      if (!held.length) self.commit(false);
     });
   };
 

@@ -325,6 +325,19 @@
 
   /* Said once, on the home page, before any lesson starts: never inside a lesson,
      where the instruction has to be the first thing heard. */
+  /* Every key press says which dot it was and whether it is now on or off. A changed
+     accessible name is not announced by itself, so the polite live region says it. */
+  var keyFlip = false;
+  function announceKey(dot, on) {
+    var el = $('key-status');
+    if (!el) return;
+    var text = state.lang === 'hi'
+      ? '\u092c\u093f\u0902\u0926\u0941 ' + dot + (on ? ' \u0926\u092c\u093e \u0939\u0941\u0906' : ' \u0928\u0939\u0940\u0902 \u0926\u092c\u093e')
+      : 'Dot ' + dot + (on ? ', pressed' : ', not pressed');
+    keyFlip = !keyFlip;
+    el.textContent = text + (keyFlip ? '\u200b' : '');
+  }
+
   function voiceNote(alsoSpeak) {
     var missing = state.lang === 'hi' && global.Speech && !global.Speech.hasLang('hi');
     var el = $('voice-note');
@@ -524,12 +537,13 @@
     if (savedVoice === false || state.mode === 'screenreader') setVoice(false);
 
     input = new global.ChordInput($('cell'), {
-      onCommit: function (dots) { if (runner) runner.submitChord(dots); },
+      onCommit: function (dots, meta) { if (runner) runner.submitChord(dots, meta); },
       dotLabel: function (d, on) {
         return state.lang === 'hi'
           ? 'बिंदु ' + d + (on ? ', दबा हुआ' : ', नहीं दबा')
-          : 'Dot ' + d + (on ? ', up' : ', not pressed');
+          : 'Dot ' + d + (on ? ', pressed' : ', not pressed');
       },
+      onAnnounce: function (d, on) { announceKey(d, on); },
       onChange: function (dots) { labelEnter(dots); }
     });
     cellView = $('cellview') ? new global.CellView($('cellview'), { caption: t('theCell') }) : null;
@@ -541,7 +555,7 @@
     });
     gameCellView = new global.CellView($('game-cellview'), { caption: t('theCell') });
     runner = new global.LessonRunner({
-      promptEl: $('prompt'), feedbackEl: $('feedback'), typedEl: $('typed'), progressEl: $('lesson-progress'),
+      promptEl: $('prompt'), feedbackEl: $('feedback'), cellStatusEl: $('cell-status'), typedEl: $('typed'), progressEl: $('lesson-progress'),
       input: input, cellView: cellView, instrEl: $('prompt'), moreEl: $('instr-more'), nextEl: $('next-preview'),
       onStep: function (i, n) { setBar(n ? (i / n) * 100 : 0); },
       onFinish: function (les) { markDone(les.id); renderLessons(); setBar(100); showLessonDone(les); }

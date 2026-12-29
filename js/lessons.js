@@ -8,6 +8,7 @@
   function Runner(opts) {
     this.promptEl = opts.promptEl;
     this.feedbackEl = opts.feedbackEl;
+    this.cellStatusEl = opts.cellStatusEl || null;
     this.typedEl = opts.typedEl;
     this.progressEl = opts.progressEl;
     this.input = opts.input;
@@ -251,12 +252,32 @@
   };
 
   /* A chord from the braille keyboard. On a step with nothing to write it moves on. */
-  Runner.prototype.submitChord = function (dots) {
+  Runner.prototype.submitChord = function (dots, meta) {
     if (this._sayTimer) { clearTimeout(this._sayTimer); this._sayTimer = null; }
     if (this.locked) { return; }
     if (this.awaiting === 'say') { this.idx++; this.run(); return; }
     if (!dots) return;
-    this.check(dots);
+    this.check(dots, meta);
+  };
+
+  /* The assertive live region: what the learner hears when speech is refused, which is
+     every time the cell came out of the single-dot pause on iOS. */
+  Runner.prototype.setCellStatus = function (text) {
+    if (!this.cellStatusEl) return;
+    this._statusFlip = !this._statusFlip;
+    /* a zero width space makes the same sentence announce twice in a row */
+    this.cellStatusEl.textContent = text + (this._statusFlip ? '\u200B' : '');
+  };
+
+  /* Speak inside the gesture when we have one; otherwise let the live region carry it.
+     Never both for the same event. */
+  Runner.prototype.announceOutcome = function (msg, meta) {
+    var self = this;
+    var fromTimer = !!(meta && meta.fromTimer);
+    if (fromTimer || !global.Speech || !global.Speech.sayUrgent) { this.setCellStatus(msg); return; }
+    global.Speech.sayUrgent(msg, function (started) {
+      if (!started) self.setCellStatus(msg);
+    });
   };
 
   Runner.prototype.press = function () {
@@ -284,15 +305,18 @@
     this.run();
   };
 
-  Runner.prototype.check = function (got) {
+  Runner.prototype.check = function (got, meta) {
     var want = this.expected;
+    this.lastMeta = meta || null;
     if (got === want) {
       this.stats.right++;
       var p = PRAISE[this.lang === 'hi' ? 'hi' : 'en'];
       var praise = p[Math.floor(Math.random() * p.length)];
       /* the outcome is mirrored in words: the letter that was just built */
       var named = this.lookup[want] || '';
-      this.setFeedback(praise + (named ? (this.lang === 'hi' ? ' \u092f\u0939 ' + named + ' \u0939\u0948\u0964' : ' That is ' + named + '.') : ''), 'good');
+      var said = praise + (named ? (this.lang === 'hi' ? ' \u092f\u0939 ' + named + ' \u0939\u0948\u0964' : ' That is ' + named + '.') : '');
+      this.setFeedback(said, 'good');
+      this.announceOutcome(said, meta);
       this.input.clear();
       if (this.mode !== 'screenreader' && this.cellView) {
         this.cellView.show(want, this.lookup[want] || '', this.lang === 'hi' ? 'बिंदु ' + global.BrailleUtil.speakDots(want, 'hi') : 'dots ' + global.BrailleUtil.speakDots(want, 'en'));
@@ -328,11 +352,11 @@
             wantName + ' is dots ' + global.BrailleUtil.speakDots(want, 'en') + '.';
     }
     this.setFeedback(msg, 'bad');
+    this.announceOutcome(msg, meta);
     this.input.clear();
     if (this.mode !== 'screenreader' && this.cellView) {
       this.cellView.show(want, wantName, this.lang === 'hi' ? 'बिंदु ' + global.BrailleUtil.speakDots(want, 'hi') : 'dots ' + global.BrailleUtil.speakDots(want, 'en'));
     }
-    this.sayNow(msg);
   };
 
   Runner.prototype.setFeedback = function (text, kind) {
@@ -350,7 +374,7 @@
   Runner.prototype.clearNote = function () {
     var msg = this.lang === 'hi' ? '\u0915\u094b\u0908 \u092c\u093f\u0902\u0926\u0941 \u0928\u0939\u0940\u0902 \u0926\u092c\u093e\u0964' : 'No dots pressed.';
     this.setFeedback(msg, 'info');
-    this.sayNow(msg);
+    this.announceOutcome(msg, { fromTimer: false });
   };
 
   /* Repeat is always the same sentence, word for word. */
@@ -375,7 +399,7 @@
       : 'Lesson finished. ' + this.stats.right + ' right, ' + this.stats.wrong + ' wrong.';
     this.setFeedback(msg, 'good');
     if (this.cellView) this.cellView.hide();
-    this.say(msg);
+    this.announceOutcome(msg, this.lastMeta);
     this.onFinish(this.lesson, this.stats);
   };
 

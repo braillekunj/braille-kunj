@@ -117,6 +117,32 @@
     pump();
   };
 
+  /* Speak in this very tick, inside the gesture that caused it. iOS refuses an utterance
+     that leaves on a timer or after a cancel beat, so the commit path uses this one.
+     cb(true) only when the utterance actually started; cb(false) when it was refused,
+     so the caller can fall back to a live region instead of announcing twice. */
+  S.sayUrgent = function (text, cb) {
+    cb = cb || function () {};
+    if (!S.enabled || !S.supported || !text) { cb(false); return; }
+    if (S._busy) {                       /* stop the instruction that is still talking */
+      try { global.speechSynthesis.cancel(); } catch (e) {}
+      S._busy = false; S.speaking = false; S._queue = [];
+    }
+    var u = new global.SpeechSynthesisUtterance(text);
+    var v = pick(S.lang);
+    if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = S.lang; }
+    u.rate = S.rate; u.pitch = 1;
+    var answered = false;
+    function answer(ok) { if (answered) return; answered = true; cb(ok); }
+    u.onstart = function () { S._busy = true; S.speaking = true; answer(true); };
+    u.onend = function () { S._busy = false; S.speaking = false; };
+    u.onerror = function () { S._busy = false; S.speaking = false; answer(false); };
+    S._busy = true; S.speaking = true;
+    try { global.speechSynthesis.speak(u); } catch (e) { S._busy = false; S.speaking = false; answer(false); return; }
+    /* a refused utterance often fires nothing at all */
+    setTimeout(function () { answer(false); }, 500);
+  };
+
   S.sayNow = function (text, opts) {
     opts = opts || {};
     if (!S.enabled || !S.supported || !text) { if (opts.onend) opts.onend(); return; }
