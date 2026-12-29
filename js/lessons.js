@@ -56,6 +56,7 @@
     this.word = null;
     this.buildLookup(lang);
     this.locked = false;
+    this.unheard = null;
     if (this.feedbackEl) { this.feedbackEl.textContent = ''; this.feedbackEl.className = 'feedback'; }
     this.input.enable(true);
     this.run();
@@ -274,10 +275,44 @@
   Runner.prototype.announceOutcome = function (msg, meta) {
     var self = this;
     var fromTimer = !!(meta && meta.fromTimer);
-    if (fromTimer || !global.Speech || !global.Speech.sayUrgent) { this.setCellStatus(msg); return; }
+    if (fromTimer) {
+      /* the auto-commit came out of a timer, and iOS will not speak from a timer.
+         It is marked unheard; the next tap in the keypad says it first. */
+      this.unheard = msg;
+      this.setCellStatus(msg);
+      return;
+    }
+    this.unheard = null;
+    if (!global.Speech || !global.Speech.sayUrgent) { this.setCellStatus(msg); return; }
     global.Speech.sayUrgent(msg, function (started) {
       if (!started) self.setCellStatus(msg);
     });
+  };
+
+  /* Take the outcome the learner has not heard yet, if there is one. */
+  Runner.prototype.takeUnheard = function () {
+    var msg = this.unheard || '';
+    this.unheard = null;
+    return msg;
+  };
+
+  /* The bar under the keys. One tap does one job, in this order:
+     read what was not heard, or commit what is pending, or say nothing was pressed. */
+  Runner.prototype.readCell = function () {
+    var hi = this.lang === 'hi';
+    if (this.unheard) {
+      var pending = this.takeUnheard();
+      if (global.Speech) global.Speech.sayUrgent(pending);
+      return;
+    }
+    if (this.input && this.input.value && this.input.value()) {
+      this.input.commit(false);     /* the commit speaks its own outcome, in this same tap */
+      return;
+    }
+    var msg = hi ? '\u0915\u094b\u0908 \u092c\u093f\u0902\u0926\u0941 \u0928\u0939\u0940\u0902 \u0926\u092c\u093e\u0964' : 'No dots pressed.';
+    this.setFeedback(msg, 'info');
+    this.setCellStatus(msg);
+    if (global.Speech) global.Speech.sayUrgent(msg);
   };
 
   Runner.prototype.press = function () {

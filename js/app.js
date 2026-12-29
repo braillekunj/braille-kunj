@@ -17,7 +17,7 @@
       translate: 'Translate', translateSub: 'Text to braille, and a .brf file',
       games: 'Games', gamesSub: 'Practice what you learned',
       about: 'About', aboutSub: 'How to use it, and what it does not do',
-      instrKicker: 'What to do now', speak: 'Speak',
+      instrKicker: 'What to do now', speak: 'Speak', readCell: 'Read cell',
       touchNote: 'Screen reader off: hold the keys together, and the letter is spoken as you lift your fingers.',
       touchNote2: 'Screen reader on: tap the dots one at a time; the cell enters itself after a moment.',
       voiceOn: 'App voice on', voiceOff: 'App voice off', voiceShort: 'Voice', moreOptions: 'More options',
@@ -63,7 +63,7 @@
       translate: 'अनुवाद', translateSub: 'टेक्स्ट से ब्रैल, और .brf फ़ाइल',
       games: 'खेल', gamesSub: 'जो सीखा है उसका अभ्यास',
       about: 'परिचय', aboutSub: 'कैसे इस्तेमाल करें, और यह क्या नहीं करता',
-      instrKicker: 'अब क्या करना है', speak: 'सुनाओ',
+      instrKicker: 'अब क्या करना है', speak: 'सुनाओ', readCell: 'सेल पढ़ो',
       touchNote: 'स्क्रीन रीडर बंद: कुंजियाँ एक साथ दबाओ, उंगलियाँ उठाते ही अक्षर बोला जाता है।',
       touchNote2: 'स्क्रीन रीडर चालू: बिंदु एक-एक करके दबाओ, थोड़ी देर में सेल स्वयं दर्ज हो जाती है।',
       voiceOn: 'आवाज़ चालू', voiceOff: 'आवाज़ बंد', voiceShort: 'आवाज़', moreOptions: 'और विकल्प',
@@ -150,6 +150,7 @@
     if ($('instr-kicker')) $('instr-kicker').textContent = t('instrKicker');
     if ($('instr-block')) $('instr-block').setAttribute('aria-label', t('instrKicker'));
     if ($('btn-instr-repeat')) $('btn-instr-repeat').textContent = t('speak');
+    if ($('btn-read-cell')) $('btn-read-cell').textContent = t('readCell');
     if (input && input._paint) input._paint();
     setVoice(global.Speech ? global.Speech.enabled : true);
 
@@ -328,14 +329,22 @@
   /* Every key press says which dot it was and whether it is now on or off. A changed
      accessible name is not announced by itself, so the polite live region says it. */
   var keyFlip = false;
-  function announceKey(dot, on) {
+  function announceKey(dot, on, viaTap) {
+    var hi = state.lang === 'hi';
     var el = $('key-status');
-    if (!el) return;
-    var text = state.lang === 'hi'
-      ? '\u092c\u093f\u0902\u0926\u0941 ' + dot + (on ? ' \u0926\u092c\u093e \u0939\u0941\u0906' : ' \u0928\u0939\u0940\u0902 \u0926\u092c\u093e')
-      : 'Dot ' + dot + (on ? ', pressed' : ', not pressed');
-    keyFlip = !keyFlip;
-    el.textContent = text + (keyFlip ? '\u200b' : '');
+    if (el) {
+      var mirror = hi
+        ? '\u092c\u093f\u0902\u0926\u0941 ' + dot + (on ? ' \u0926\u092c\u093e \u0939\u0941\u0906' : ' \u0928\u0939\u0940\u0902 \u0926\u092c\u093e')
+        : 'Dot ' + dot + (on ? ', pressed' : ', not pressed');
+      keyFlip = !keyFlip;
+      el.textContent = mirror + (keyFlip ? '\u200b' : '');
+    }
+    /* a real tap is the one channel proven to work on the phone: speak in the same tick */
+    if (!viaTap || !global.Speech || !global.Speech.sayUrgent) return;
+    var dotLine = hi ? '\u092c\u093f\u0902\u0926\u0941 ' + dot + (on ? '' : ' \u092c\u0902\u0926')
+                     : 'Dot ' + dot + (on ? '' : ' off');
+    var pending = (runner && runner.takeUnheard) ? runner.takeUnheard() : '';
+    global.Speech.sayUrgent(pending ? pending + ' ' + dotLine : dotLine);
   }
 
   function voiceNote(alsoSpeak) {
@@ -543,7 +552,7 @@
           ? 'बिंदु ' + d + (on ? ', दबा हुआ' : ', नहीं दबा')
           : 'Dot ' + d + (on ? ', pressed' : ', not pressed');
       },
-      onAnnounce: function (d, on) { announceKey(d, on); },
+      onAnnounce: function (d, on, viaTap) { announceKey(d, on, viaTap); },
       onChange: function (dots) { labelEnter(dots); }
     });
     cellView = $('cellview') ? new global.CellView($('cellview'), { caption: t('theCell') }) : null;
@@ -579,6 +588,10 @@
     $('lang-en').addEventListener('click', function () { switchLang('en'); });
     if ($('btn-repeat')) $('btn-repeat').addEventListener('click', function () { runner.sayInstruction(); });
     if ($('btn-instr-repeat')) $('btn-instr-repeat').addEventListener('click', function () { runner.sayInstruction(); });
+
+    if ($('btn-read-cell')) $('btn-read-cell').addEventListener('click', function () {
+      if (runner && runner.readCell) runner.readCell();
+    });
 
     if ($('btn-clear')) $('btn-clear').addEventListener('click', function () {
       var had = input && input.value ? input.value() : '';

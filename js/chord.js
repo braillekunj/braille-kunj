@@ -86,7 +86,7 @@
     if (this.set[d]) { this._offOnUp = this._offOnUp || {}; this._offOnUp[ev.pointerId] = true; }
     else { this.set[d] = true; this.onPress(d); }
     this._paint();
-    if (this.set[d]) this.onAnnounce(d, true);
+    if (this.set[d]) this.onAnnounce(d, true, false);
   };
 
   ChordInput.prototype._leave = function (ev) {
@@ -102,7 +102,7 @@
       delete this._offOnUp[ev.pointerId];
       delete this.set[d];
       this._paint();
-      this.onAnnounce(d, false);
+      this.onAnnounce(d, false, false);
     }
     var left = Object.keys(this.pointers).length;
     if (left === 0) this._settle();
@@ -117,7 +117,7 @@
     var on = !this.set[d];
     if (on) this.set[d] = true; else delete this.set[d];
     this._paint();
-    this.onAnnounce(d, on);
+    this.onAnnounce(d, on, true);   /* a real tap: this one can speak */
     if (!this.value()) return;
     this._arm();
   };
