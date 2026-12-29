@@ -74,7 +74,7 @@
     if (b) b.style.display = on ? '' : 'none';
   };
   GameHost.prototype.showCell = function (dots, name) {
-    if (!this.live() || this.mode === 'audio' || !this.cellView) return;
+    if (!this.live() || this.mode === 'screenreader' || !this.cellView) return;
     this.cellView.show(dots, name, this.lang === 'hi' ? 'बिंदु ' + global.BrailleUtil.speakDots(dots, 'hi') : 'dots ' + global.BrailleUtil.speakDots(dots, 'en'));
   };
   GameHost.prototype.hideCell = function () { if (this.cellView) this.cellView.hide(); };

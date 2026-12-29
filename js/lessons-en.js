@@ -7,10 +7,136 @@ window.LESSONS_EN = [
   },
   "steps": [
    {
+    "type": "learn",
+    "dots": "1",
+    "name": {
+     "en": "dot one",
+     "hi": "बिंदु 1"
+    },
+    "cellLabel": {
+     "en": "dot one",
+     "hi": "बिंदु 1"
+    },
+    "prompt": {
+     "en": "A braille cell has six dots: three on the left, three on the right. Dot 1 is the top left. Press the button called dot 1.",
+     "hi": "ब्रैल सेल में छह बिंदु हैं: बाईं तरफ़ तीन, दाईं तरफ़ तीन। बिंदु 1 सबसे ऊपर बाईं तरफ़ है। \"बिंदु 1\" नाम का बटन दबाएँ।"
+    },
+    "say": {
+     "en": "The left column is 1 2 3 from the top; the right column is 4 5 6.",
+     "hi": "बाईं कतार ऊपर से नीचे 1 2 3, दाईं कतार 4 5 6।"
+    },
+    "guided": true
+   },
+   {
+    "type": "learn",
+    "dots": "2",
+    "name": {
+     "en": "dot two",
+     "hi": "बिंदु 2"
+    },
+    "cellLabel": {
+     "en": "dot two",
+     "hi": "बिंदु 2"
+    },
+    "prompt": {
+     "en": "Press the button called dot two",
+     "hi": "\"बिंदु 2\" नाम का बटन दबाएँ"
+    },
+    "say": {
+     "en": "Dot two, middle left.",
+     "hi": "बिंदु 2, बीच में बाईं तरफ़।"
+    },
+    "guided": true
+   },
+   {
+    "type": "learn",
+    "dots": "3",
+    "name": {
+     "en": "dot three",
+     "hi": "बिंदु 3"
+    },
+    "cellLabel": {
+     "en": "dot three",
+     "hi": "बिंदु 3"
+    },
+    "prompt": {
+     "en": "Press the button called dot three",
+     "hi": "\"बिंदु 3\" नाम का बटन दबाएँ"
+    },
+    "say": {
+     "en": "Dot three, bottom left.",
+     "hi": "बिंदु 3, सबसे नीचे बाईं तरफ़।"
+    },
+    "guided": true
+   },
+   {
+    "type": "learn",
+    "dots": "4",
+    "name": {
+     "en": "dot four",
+     "hi": "बिंदु 4"
+    },
+    "cellLabel": {
+     "en": "dot four",
+     "hi": "बिंदु 4"
+    },
+    "prompt": {
+     "en": "Press the button called dot four",
+     "hi": "\"बिंदु 4\" नाम का बटन दबाएँ"
+    },
+    "say": {
+     "en": "Dot four, top right.",
+     "hi": "बिंदु 4, सबसे ऊपर दाईं तरफ़।"
+    },
+    "guided": true
+   },
+   {
+    "type": "learn",
+    "dots": "5",
+    "name": {
+     "en": "dot five",
+     "hi": "बिंदु 5"
+    },
+    "cellLabel": {
+     "en": "dot five",
+     "hi": "बिंदु 5"
+    },
+    "prompt": {
+     "en": "Press the button called dot five",
+     "hi": "\"बिंदु 5\" नाम का बटन दबाएँ"
+    },
+    "say": {
+     "en": "Dot five, middle right.",
+     "hi": "बिंदु 5, बीच में दाईं तरफ़।"
+    },
+    "guided": true
+   },
+   {
+    "type": "learn",
+    "dots": "6",
+    "name": {
+     "en": "dot six",
+     "hi": "बिंदु 6"
+    },
+    "cellLabel": {
+     "en": "dot six",
+     "hi": "बिंदु 6"
+    },
+    "prompt": {
+     "en": "Press the button called dot six",
+     "hi": "\"बिंदु 6\" नाम का बटन दबाएँ"
+    },
+    "say": {
+     "en": "Dot six, bottom right.",
+     "hi": "बिंदु 6, सबसे नीचे दाईं तरफ़।"
+    },
+    "guided": true
+   },
+   {
     "type": "say",
     "text": {
-     "en": "A braille cell has six dots. Three on the left, numbered one two three from the top. Three on the right, numbered four five six. On a computer press S for dot one, D for two, F for three, J for four, K for five, L for six. Then Enter. On a phone, tap the dots.",
-     "hi": "ब्रैल सेल में छह बिंदु होते हैं। बाईं तरफ़ तीन, ऊपर से एक दो तीन। दाईं तरफ़ तीन, चार पाँच छह। कंप्यूटर पर बिंदु एक के लिए S, दो के लिए D, तीन के लिए F, चार के लिए J, पाँच के लिए K, छह के लिए L दबाएँ। फिर Enter। फ़ोन पर बिंदुओं को छुएँ।"
+     "en": "You have found all six dots. Now the letters: each one is a fixed set of dots, and I will name the dots and where they sit. Press Enter to go on.",
+     "hi": "आपने छहों बिंदु ढूँढ लिए। अब अक्षर: हर अक्षर बिंदुओं का एक तय सेट है, और मैं बिंदु और उनकी जगह दोनों बताऊँगा। आगे बढ़ने के लिए Enter दबाएँ।"
     }
    },
    {
@@ -21,8 +147,12 @@ window.LESSONS_EN = [
      "hi": "a"
     },
     "prompt": {
-     "en": "Write a",
-     "hi": "a लिखो"
+     "en": "Write a. It is dot 1, left column top.",
+     "hi": "a लिखो। बिंदु 1, सबसे ऊपर बाईं तरफ़।"
+    },
+    "say": {
+     "en": "a is dot 1: the top left dot, alone. Press S, then Enter.",
+     "hi": "a का बिंदु 1 है: सबसे ऊपर बाईं तरफ़ का बिंदु, अकेला। S दबाएँ, फिर Enter।"
     }
    },
    {
@@ -33,8 +163,12 @@ window.LESSONS_EN = [
      "hi": "b"
     },
     "prompt": {
-     "en": "Write b",
-     "hi": "b लिखो"
+     "en": "Write b. It is dots 1 and 2.",
+     "hi": "b लिखो। बिंदु 1 और 2।"
+    },
+    "say": {
+     "en": "b is dots 1 and 2: top left and middle left. Press S, D, then Enter.",
+     "hi": "b के बिंदु 1 और 2 हैं: सबसे ऊपर बाईं तरफ़ और बीच में बाईं तरफ़। S, D दबाएँ, फिर Enter।"
     }
    },
    {
@@ -45,8 +179,12 @@ window.LESSONS_EN = [
      "hi": "c"
     },
     "prompt": {
-     "en": "Write c",
-     "hi": "c लिखो"
+     "en": "Write c. It is dots 1 and 4.",
+     "hi": "c लिखो। बिंदु 1 और 4।"
+    },
+    "say": {
+     "en": "c is dots 1 and 4: the two top dots. Press S, J, then Enter.",
+     "hi": "c के बिंदु 1 और 4 हैं: दोनों ऊपर के बिंदु। S, J दबाएँ, फिर Enter।"
     }
    },
    {
@@ -57,8 +195,12 @@ window.LESSONS_EN = [
      "hi": "d"
     },
     "prompt": {
-     "en": "Write d",
-     "hi": "d लिखो"
+     "en": "Write d. It is dots 1, 4 and 5.",
+     "hi": "d लिखो। बिंदु 1, 4 और 5।"
+    },
+    "say": {
+     "en": "d is dots 1, 4 and 5. Press S, J, K, then Enter.",
+     "hi": "d के बिंदु 1, 4 और 5 हैं। S, J, K दबाएँ, फिर Enter।"
     }
    },
    {
@@ -69,15 +211,19 @@ window.LESSONS_EN = [
      "hi": "e"
     },
     "prompt": {
-     "en": "Write e",
-     "hi": "e लिखो"
+     "en": "Write e. It is dots 1 and 5.",
+     "hi": "e लिखो। बिंदु 1 और 5।"
+    },
+    "say": {
+     "en": "e is dots 1 and 5: top left and middle right. Press S, K, then Enter.",
+     "hi": "e के बिंदु 1 और 5 हैं: सबसे ऊपर बाईं तरफ़ और बीच में दाईं तरफ़। S, K दबाएँ, फिर Enter।"
     }
    },
    {
     "type": "say",
     "text": {
-     "en": "Now without the answer in front of you. Write each letter you hear. Two right in a row and it moves on.",
-     "hi": "अब बिना जवाब देखे। जो अक्षर सुनें उसे लिखें। दो बार लगातार सही होने पर आगे बढ़ेगा।"
+     "en": "Now without the answer in front of you. Write each letter you hear. Two right in a row and it is yours. Press Enter to start.",
+     "hi": "अब बिना जवाब सामने देखे। जो अक्षर सुनें उसे लिखें। लगातार दो बार सही, तो वह आपका। शुरू करने के लिए Enter दबाएँ।"
     }
    },
    {
@@ -120,7 +266,11 @@ window.LESSONS_EN = [
      }
     ]
    }
-  ]
+  ],
+  "about": {
+   "en": "The shape of a cell, where the six dots are, and the letters a b c d e. Start here.",
+   "hi": "सेल का आकार, छह बिंदु कहाँ होते हैं, और अक्षर a b c d e। यहीं से शुरू करें।"
+  }
  },
  {
   "id": "en2",
@@ -278,7 +428,11 @@ window.LESSONS_EN = [
      }
     ]
    }
-  ]
+  ],
+  "about": {
+   "en": "f g h i j, and the dots that make each one.",
+   "hi": "f g h i j, और हर एक के बिंदु।"
+  }
  },
  {
   "id": "en3",
@@ -394,7 +548,11 @@ window.LESSONS_EN = [
      }
     ]
    }
-  ]
+  ],
+  "about": {
+   "en": "k l m n o, the second row of letters.",
+   "hi": "k l m n o, अक्षरों की दूसरी पंक्ति।"
+  }
  },
  {
   "id": "en4",
@@ -510,7 +668,11 @@ window.LESSONS_EN = [
      }
     ]
    }
-  ]
+  ],
+  "about": {
+   "en": "p q r s t, up to the twentieth letter.",
+   "hi": "p q r s t, बीसवें अक्षर तक।"
+  }
  },
  {
   "id": "en5",
@@ -652,7 +814,11 @@ window.LESSONS_EN = [
      }
     ]
    }
-  ]
+  ],
+  "about": {
+   "en": "u v w x y z, and the whole alphabet is done.",
+   "hi": "u v w x y z, और पूरी वर्णमाला पूरी।"
+  }
  },
  {
   "id": "en6",
@@ -749,7 +915,11 @@ window.LESSONS_EN = [
      }
     ]
    }
-  ]
+  ],
+  "about": {
+   "en": "Capitals, full stop, comma, question mark and the other punctuation.",
+   "hi": "बड़े अक्षर, पूर्ण विराम, अल्प विराम, प्रश्न चिह्न और बाकी विराम चिह्न।"
+  }
  },
  {
   "id": "en7",
@@ -802,7 +972,11 @@ window.LESSONS_EN = [
      "hi": "12"
     }
    }
-  ]
+  ],
+  "about": {
+   "en": "The number sign and the digits one to zero.",
+   "hi": "अंक चिह्न और एक से शून्य तक के अंक।"
+  }
  },
  {
   "id": "en8",
@@ -883,6 +1057,10 @@ window.LESSONS_EN = [
      "hi": "sun"
     }
    }
-  ]
+  ],
+  "about": {
+   "en": "Your first English words, written cell by cell.",
+   "hi": "आपके पहले अंग्रेज़ी शब्द, सेल दर सेल।"
+  }
  }
 ];

@@ -12,7 +12,10 @@
     this.progressEl = opts.progressEl;
     this.input = opts.input;
     this.cellView = opts.cellView || null;
-    this.mode = 'visual';
+    this.instrEl = opts.instrEl || null;
+    this.moreEl = opts.moreEl || null;
+    this.lastInstruction = '';
+    this.mode = 'voice';
     this.onFinish = opts.onFinish || function () {};
     this.onStep = opts.onStep || null;
     this.lesson = null;
@@ -28,6 +31,7 @@
     this.global = {};
     this.word = null;
     this.locked = false;
+    this.coarse = !!(global.matchMedia && global.matchMedia('(pointer: coarse)').matches);
   }
 
   Runner.prototype.t = function (v) {
@@ -42,7 +46,7 @@
   Runner.prototype.start = function (lesson, lang, mode) {
     this.lesson = lesson;
     this.lang = lang;
-    this.mode = mode || 'visual';
+    this.mode = mode || 'voice';
     this.idx = 0;
     this.stats = { right: 0, wrong: 0 };
     this.lookup = {};
@@ -63,6 +67,21 @@
     });
     this.input.enable(true);
     this.run();
+  };
+
+  /* One instruction per step: the sentence goes in the block at the top, it is spoken,
+     and the block takes focus so a screen reader reads it even if speech is blocked. */
+  Runner.prototype.setInstruction = function (text, more) {
+    this.lastInstruction = (text || '') + (more ? ' ' + more : '');
+    if (this.promptEl) this.promptEl.textContent = text || '';
+    if (this.moreEl) this.moreEl.textContent = more || '';
+    if (this.instrEl && this.instrEl.focus) {
+      try { this.instrEl.focus({ preventScroll: true }); } catch (e) { this.instrEl.focus(); }
+    }
+  };
+
+  Runner.prototype.sayInstruction = function () {
+    if (this.lastInstruction) this.sayNow(this.lastInstruction);
   };
 
   Runner.prototype.setProgress = function (text) {
@@ -87,14 +106,38 @@
     this.setFeedback('', '');
   };
 
+
+  /* Which dots to touch or which keys to press, said on every step that asks for a cell,
+     so a learner who cannot see the screen is never told only "write it". */
+  var KEYNAME = { '1': 'S', '2': 'D', '3': 'F', '4': 'J', '5': 'K', '6': 'L' };
+  var NUM = {
+    en: { '1': 'one', '2': 'two', '3': 'three', '4': 'four', '5': 'five', '6': 'six' },
+    hi: { '1': '\u090f\u0915', '2': '\u0926\u094b', '3': '\u0924\u0940\u0928', '4': '\u091a\u093e\u0930', '5': '\u092a\u093e\u0901\u091a', '6': '\u0938\u0939' }
+  };
+
+  Runner.prototype.cue = function (dots) {
+    if (!dots) return '';
+    var ds = String(dots).split('').filter(function (d) { return KEYNAME[d]; });
+    if (!ds.length) return '';
+    var hi = this.lang === 'hi';
+    var nums = ds.map(function (d) { return NUM[hi ? 'hi' : 'en'][d]; });
+    var spoken = nums.length > 1 ? nums.slice(0, -1).join(', ') + (hi ? ' \u0914\u0930 ' : ' and ') + nums[nums.length - 1] : nums[0];
+    if (this.coarse) {
+      return hi ? '\u0938\u0947\u0932 \u092e\u0947\u0902 \u092c\u093f\u0902\u0926\u0941 ' + spoken + ' \u091b\u0941\u090f\u0901, \u092b\u093f\u0930 Enter\u0964'
+                : 'Tap dot' + (ds.length > 1 ? 's ' : ' ') + spoken + ' on the cell, then Enter.';
+    }
+    var keys = ds.map(function (d) { return KEYNAME[d]; });
+    var keyList = keys.length > 1 ? keys.slice(0, -1).join(', ') + (hi ? ' \u0914\u0930 ' : ' and ') + keys[keys.length - 1] : keys[0];
+    return hi ? keyList + ' \u0926\u092c\u093e\u0910\u0902, \u092b\u093f\u0930 Enter\u0964' : 'Press ' + keyList + ', then Enter.';
+  };
+
   Runner.prototype.sayStep = function (step) {
     this.awaiting = 'say';
     this.expected = null;
-    if (this.promptEl) this.promptEl.textContent = this.t(step.text);
     this.clearStage();
-    if (this.cellView && this.mode !== 'audio') this.cellView.hide();
+    if (this.cellView) this.cellView.hide();
     var cue = this.lang === 'hi' ? 'आगे बढ़ने के लिए Enter दबाएँ।' : 'Press Enter to go on.';
-    if (this.typedEl) this.typedEl.textContent = cue;
+    this.setInstruction(this.t(step.text), cue);
     this.say(this.t(step.text) + ' ' + cue);
   };
 
@@ -102,14 +145,19 @@
     this.awaiting = 'cell';
     this.expected = step.dots;
     var name = this.t(step.name);
+    var label = step.cellLabel ? this.t(step.cellLabel) : name;
     var dots = global.BrailleUtil.speakDots(step.dots, this.lang);
-    if (this.promptEl) this.promptEl.textContent = this.t(step.prompt) || (this.lang === 'hi' ? name + ' लिखो' : 'Write ' + name);
     this.clearStage();
-    if (this.cellView && this.mode !== 'audio') this.cellView.show(step.dots, name, this.lang === 'hi' ? 'बिंदु ' + dots : 'dots ' + dots);
-    var line = this.lang === 'hi'
-      ? name + ' के बिंदु हैं ' + dots + '। अब लिखो।'
-      : name + ' is dots ' + dots + '. Now write it.';
-    this.say(line);
+    if (this.cellView) this.cellView.hide();
+    var headline = this.t(step.prompt) || (this.lang === 'hi' ? name + ' लिखो' : 'Write ' + name);
+    var more;
+    if (step.say) {
+      more = this.t(step.say);
+    } else {
+      more = (this.lang === 'hi' ? 'इसके बिंदु: ' + dots + '। ' : 'Its dots: ' + dots + '. ') + this.cue(step.dots);
+    }
+    this.setInstruction(headline, more);
+    this.say(headline + ' ' + more);
   };
 
   Runner.prototype.drillStep = function (step) {
@@ -124,17 +172,18 @@
     var item = this.queue[0];
     this.expected = item.dots;
     var name = this.t(item.name);
-    if (this.promptEl) this.promptEl.textContent = this.lang === 'hi' ? name + ' लिखो' : 'Write ' + name;
     this.clearStage();
     if (this.cellView) this.cellView.hide();
-    this.say(this.lang === 'hi' ? name + ' लिखो' : 'Write ' + name);
+    var headline = this.lang === 'hi' ? name + ' लिखो' : 'Write ' + name;
+    var cue = this.cue(item.dots);
+    this.setInstruction(headline, cue);
+    this.say(headline + ' ' + cue);
   };
 
   Runner.prototype.wordStep = function (step) {
     this.awaiting = 'word';
     this.word = { cells: step.cells.slice(), pos: 0, text: step.word };
     var label = this.t(step.name) || step.word;
-    if (this.promptEl) this.promptEl.textContent = this.lang === 'hi' ? label + ' लिखो' : 'Write ' + label;
     this.clearStage();
     if (this.cellView) this.cellView.hide();
     this.setWordTarget();
@@ -145,11 +194,17 @@
     this.expected = w.cells[w.pos];
     this.setProgress((this.idx + 1) + ' / ' + this.lesson.steps.length + ' · ' + (w.pos + 1) + '/' + w.cells.length);
     var ch = w.text[w.pos] || '';
-    this.say(this.lang === 'hi' ? 'अगला सेल, ' + ch : 'Next cell, ' + ch);
+    var hi = this.lang === 'hi';
+    var headline = hi
+      ? 'शब्द ' + w.text + ' लिखो। सेल ' + (w.pos + 1) + ' / ' + w.cells.length + ': ' + ch
+      : 'Write the word ' + w.text + '. Cell ' + (w.pos + 1) + ' of ' + w.cells.length + ': ' + ch;
+    var more = this.cue(this.expected);
+    this.setInstruction(headline, more);
+    this.say(headline + ' ' + more);
   };
 
   Runner.prototype.press = function () {
-    if (this.locked) return;
+    if (this.locked) { this.skipAhead(); return; }
     if (this.awaiting === 'say') { this.idx++; this.run(); return; }
     var got = this.input.value();
     if (!got) return;
@@ -161,7 +216,16 @@
   Runner.prototype.advance = function (delay) {
     var self = this;
     this.locked = true;
-    setTimeout(function () { self.locked = false; self.idx++; self.run(); }, delay == null ? 420 : delay);
+    this._timer = setTimeout(function () { self.locked = false; self._timer = null; self.idx++; self.run(); },
+      delay == null ? 420 : delay);
+  };
+
+  /* If the learner is quicker than the pause, take their Enter as "next" rather than drop it. */
+  Runner.prototype.skipAhead = function () {
+    if (this._timer) { clearTimeout(this._timer); this._timer = null; }
+    this.locked = false;
+    this.idx++;
+    this.run();
   };
 
   Runner.prototype.check = function (got) {
@@ -171,7 +235,7 @@
       var p = PRAISE[this.lang === 'hi' ? 'hi' : 'en'];
       this.setFeedback(p[Math.floor(Math.random() * p.length)], 'good');
       this.input.clear();
-      if (this.mode !== 'audio' && this.cellView) {
+      if (this.mode !== 'screenreader' && this.cellView) {
         this.cellView.show(want, this.lookup[want] || '', this.lang === 'hi' ? 'बिंदु ' + global.BrailleUtil.speakDots(want, 'hi') : 'dots ' + global.BrailleUtil.speakDots(want, 'en'));
       }
       if (this.awaiting === 'drill') {
@@ -203,7 +267,7 @@
     }
     this.setFeedback(msg, 'bad');
     this.input.clear();
-    if (this.mode !== 'audio' && this.cellView) {
+    if (this.mode !== 'screenreader' && this.cellView) {
       this.cellView.show(want, wantName, this.lang === 'hi' ? 'बिंदु ' + global.BrailleUtil.speakDots(want, 'hi') : 'dots ' + global.BrailleUtil.speakDots(want, 'en'));
     }
     this.sayNow(msg);
@@ -220,17 +284,9 @@
     this.feedbackEl.className = 'feedback' + (kind ? ' ' + kind : '');
   };
 
+  /* Repeat is always the same sentence, word for word. */
   Runner.prototype.repeat = function () {
-    var step = this.lesson && this.lesson.steps[this.idx];
-    if (!step) return;
-    if (this.awaiting === 'say') return this.say(this.t(step.text));
-    if (this.awaiting === 'word') {
-      var ch = this.word.text[this.word.pos] || '';
-      return this.say(this.lang === 'hi' ? 'अगला सेल, ' + ch : 'Next cell, ' + ch);
-    }
-    var want = this.expected, name = this.lookup[want] || '';
-    var dots = global.BrailleUtil.speakDots(want, this.lang);
-    this.say(this.lang === 'hi' ? name + ' के बिंदु हैं ' + dots : name + ' is dots ' + dots);
+    this.sayInstruction();
   };
 
   Runner.prototype.showCell = function () {

@@ -354,3 +354,51 @@ input[type=text]{width:100%;font:inherit;padding:12px;border-radius:var(--radius
    eyebrow (maker line)             #5a5f70   #faf6ee     5.89    4.5
    All of these pass: 4.5:1 for text, 3:1 for the dot shapes and control outlines.
 */
+
+/* lesson rows: title, what it teaches, and where to start */
+.lesson-list li button{flex-direction:column;align-items:stretch;gap:4px}
+.lesson-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;width:100%}
+.lesson-title{font-weight:800;font-size:1.02rem}
+.lesson-about{display:block;color:var(--ink-soft);font-size:.92rem;line-height:1.45;max-width:56ch}
+.lesson-start{display:inline-block;margin-right:8px;padding:2px 8px;border-radius:999px;background:var(--accent);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+html[lang="hi"] .lesson-start{letter-spacing:0;text-transform:none}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px;box-shadow:none}
+.btn.ghost:hover{background:var(--accent-soft);border-color:transparent}
+
+/* the instruction: one sentence, top of the screen, the first thing read */
+.instr{margin:18px 0 22px;padding:20px 22px;border-radius:var(--radius);background:var(--surface);border:2px solid var(--accent);box-shadow:var(--shadow);position:relative}
+.instr:focus{outline:3px solid var(--accent);outline-offset:3px}
+.instr-kicker{margin:0 0 6px;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink);font-weight:800}
+html[lang="hi"] .instr-kicker{letter-spacing:.01em;text-transform:none;font-size:.85rem}
+.instr-text{margin:0;font-size:clamp(1.35rem,3.4vw,1.85rem);line-height:1.28;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.instr-more{margin:10px 0 0;color:var(--ink-soft);font-size:1rem;line-height:1.45}
+.instr-repeat{margin-top:14px;min-height:44px;padding:10px 16px;font-size:.95rem}
+.typed{font-size:1rem;font-weight:600}
+
+/* the six dots read 1 2 3 4 5 6 to a screen reader and still look like a cell */
+.cell .dot[data-dot="1"]{order:1}
+.cell .dot[data-dot="2"]{order:3}
+.cell .dot[data-dot="3"]{order:5}
+.cell .dot[data-dot="4"]{order:2}
+.cell .dot[data-dot="5"]{order:4}
+.cell .dot[data-dot="6"]{order:6}
+.cell{grid-auto-flow:row}
+/* the instruction is a real heading: it is what VoiceOver lands on */
+h2.instr-text{margin:0;font-size:clamp(1.35rem,4.6vw,1.9rem);line-height:1.24;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+html[lang="hi"] h2.instr-text{line-height:1.4}
+.lesson-kicker{margin:0 0 4px;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:800}
+html[lang="hi"] .lesson-kicker{letter-spacing:.01em;text-transform:none;font-size:.9rem}
+/* the voice switch sits in the top bar, always reachable */
+.voice-switch{font:inherit;font-size:.85rem;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.voice-switch[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.voice-switch .dotind{width:9px;height:9px;border-radius:50%;background:var(--line-strong)}
+.voice-switch[aria-pressed="true"] .dotind{background:var(--accent)}
+
+/* the top bar on a phone: the voice switch keeps its name but loses its words */
+@media (max-width:520px){
+  #btn-voice-text{display:none}
+  .voice-switch{padding:10px 12px;min-width:44px;justify-content:center}
+  .brand-name{white-space:nowrap}
+  .brand{gap:8px}
+  .brand-mark{width:34px;height:34px}
+}

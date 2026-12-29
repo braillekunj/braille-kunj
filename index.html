@@ -36,6 +36,9 @@
       <span class="brand-tag" id="brand-tag">Learn braille from the first dot</span>
     </span>
   </a>
+  <button type="button" class="voice-switch" id="btn-voice" aria-pressed="true">
+    <span class="dotind" aria-hidden="true"></span><span id="btn-voice-text">App voice on</span>
+  </button>
   <nav class="langs" aria-label="Language">
     <button type="button" id="lang-hi" class="chip" aria-pressed="false" lang="hi">हिंदी</button>
     <button type="button" id="lang-en" class="chip" aria-pressed="true">English</button>
@@ -53,6 +56,7 @@
       <div class="hero-actions">
         <button type="button" class="btn primary lg" data-go="learn" id="hero-start">Start learning</button>
         <button type="button" class="btn lg" data-go="translate" id="hero-translate">Translate text</button>
+        <button type="button" class="btn ghost" id="btn-read-home">Read this page aloud</button>
       </div>
       <div class="hero-cell" aria-hidden="true">
         <div class="cv-wrap">
@@ -73,11 +77,11 @@
       <h2 id="mode-title">How will you use this?</h2>
       <p class="mode-hint" id="mode-hint">It changes how much is spoken and how much is shown. You can change it later.</p>
       <div class="mode-options">
-        <button type="button" class="mode-opt" data-mode="audio">
+        <button type="button" class="mode-opt" data-mode="screenreader">
           <span class="mode-name" id="mode-audio">I listen</span>
           <span class="mode-sub" id="mode-audio-sub">Speech first. For screen reader and keyboard users.</span>
         </button>
-        <button type="button" class="mode-opt" data-mode="visual">
+        <button type="button" class="mode-opt" data-mode="voice">
           <span class="mode-name" id="mode-visual">I can see the screen</span>
           <span class="mode-sub" id="mode-visual-sub">The cell is always drawn, with speech as well.</span>
         </button>
@@ -132,16 +136,22 @@
   <section id="view-lesson" class="view" hidden>
     <div class="lesson-head">
       <div class="lesson-head-row">
-        <h2 id="lesson-name">Lesson</h2>
+        <p class="lesson-kicker" id="lesson-name">Lesson</p>
         <p class="progress" id="lesson-progress"></p>
       </div>
       <div class="progressbar" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="lesson-bar-wrap"><i id="lesson-bar"></i></div>
     </div>
     <p class="voice-note" id="voice-note" hidden></p>
 
+    <div class="instr" id="instr-block" tabindex="0" role="region" aria-label="What to do now">
+      <p class="instr-kicker" id="instr-kicker">What to do now</p>
+      <h2 class="instr-text" id="prompt" aria-live="polite"></h2>
+      <p class="instr-more" id="instr-more"></p>
+      <button type="button" class="btn instr-repeat" id="btn-instr-repeat">Say it again</button>
+    </div>
+
     <div class="stage">
       <div class="stage-left">
-        <p class="prompt" id="prompt" aria-live="polite"></p>
         <div id="cellview" class="cellview" hidden></div>
         <p class="typed" id="typed" aria-live="polite"></p>
         <p class="feedback" id="feedback" aria-live="assertive"></p>
@@ -154,8 +164,7 @@
     </div>
 
     <div class="controls">
-      <button type="button" class="btn" id="btn-repeat">Repeat <kbd>Alt+R</kbd></button>
-      <button type="button" class="btn" id="btn-show">Show cell</button>
+      <button type="button" class="btn" id="btn-show">Show the answer</button>
       <button type="button" class="btn" id="btn-clear">Clear <kbd>Backspace</kbd></button>
     </div>
     <div id="lesson-done" class="lesson-done" hidden>

@@ -1,7 +1,9 @@
 /* The six dot cell: keyboard entry (S D F J K L) and touch entry (tap the dots). */
 (function (global) {
   var KEY_DOT = { s: 1, d: 2, f: 3, j: 4, k: 5, l: 6 };
-  var DOT_ORDER = [1, 4, 2, 5, 3, 6]; /* left column 1 2 3, right column 4 5 6 */
+  /* DOM order is the reading order a screen reader swipes through: 1 2 3 4 5 6.
+     CSS places them in the two columns, so the eye still sees 1 4 / 2 5 / 3 6. */
+  var DOT_ORDER = [1, 2, 3, 4, 5, 6];
 
   function dotsToStr(set) {
     var out = '';
@@ -16,6 +18,7 @@
     this.enabled = false;
     this.onSubmit = opts.onSubmit || function () {};
     this.onChange = opts.onChange || function () {};
+    this.dotLabel = opts.dotLabel || function (d, on) { return 'Dot ' + d + (on ? ', up' : ', not pressed'); };
     this.onRepeat = opts.onRepeat || null;
     this.onClear = opts.onClear || null;
     this._build();
@@ -31,7 +34,7 @@
       b.type = 'button';
       b.className = 'dot';
       b.dataset.dot = String(d);
-      b.setAttribute('aria-label', 'Dot ' + d);
+      b.setAttribute('aria-label', self.dotLabel(d, false));
       b.setAttribute('aria-pressed', 'false');
       b.textContent = String(d);
       b.addEventListener('click', function (ev) {
@@ -91,6 +94,7 @@
       var on = !!this.set[d];
       if (this.buttons[d]) {
         this.buttons[d].setAttribute('aria-pressed', on ? 'true' : 'false');
+        this.buttons[d].setAttribute('aria-label', this.dotLabel(d, on));
         this.buttons[d].classList.toggle('on', on);
       }
     }

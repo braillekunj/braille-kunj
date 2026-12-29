@@ -7,10 +7,136 @@ window.LESSONS_HI = [
   },
   "steps": [
    {
+    "type": "learn",
+    "dots": "1",
+    "name": {
+     "en": "dot one",
+     "hi": "बिंदु 1"
+    },
+    "cellLabel": {
+     "en": "dot one",
+     "hi": "बिंदु 1"
+    },
+    "prompt": {
+     "en": "A braille cell has six dots: three on the left, three on the right. Dot 1 is the top left. Press the button called dot 1.",
+     "hi": "ब्रैल सेल में छह बिंदु हैं: बाईं तरफ़ तीन, दाईं तरफ़ तीन। बिंदु 1 सबसे ऊपर बाईं तरफ़ है। \"बिंदु 1\" नाम का बटन दबाएँ।"
+    },
+    "say": {
+     "en": "The left column is 1 2 3 from the top; the right column is 4 5 6.",
+     "hi": "बाईं कतार ऊपर से नीचे 1 2 3, दाईं कतार 4 5 6।"
+    },
+    "guided": true
+   },
+   {
+    "type": "learn",
+    "dots": "2",
+    "name": {
+     "en": "dot two",
+     "hi": "बिंदु 2"
+    },
+    "cellLabel": {
+     "en": "dot two",
+     "hi": "बिंदु 2"
+    },
+    "prompt": {
+     "en": "Press the button called dot two",
+     "hi": "\"बिंदु 2\" नाम का बटन दबाएँ"
+    },
+    "say": {
+     "en": "Dot two, middle left.",
+     "hi": "बिंदु 2, बीच में बाईं तरफ़।"
+    },
+    "guided": true
+   },
+   {
+    "type": "learn",
+    "dots": "3",
+    "name": {
+     "en": "dot three",
+     "hi": "बिंदु 3"
+    },
+    "cellLabel": {
+     "en": "dot three",
+     "hi": "बिंदु 3"
+    },
+    "prompt": {
+     "en": "Press the button called dot three",
+     "hi": "\"बिंदु 3\" नाम का बटन दबाएँ"
+    },
+    "say": {
+     "en": "Dot three, bottom left.",
+     "hi": "बिंदु 3, सबसे नीचे बाईं तरफ़।"
+    },
+    "guided": true
+   },
+   {
+    "type": "learn",
+    "dots": "4",
+    "name": {
+     "en": "dot four",
+     "hi": "बिंदु 4"
+    },
+    "cellLabel": {
+     "en": "dot four",
+     "hi": "बिंदु 4"
+    },
+    "prompt": {
+     "en": "Press the button called dot four",
+     "hi": "\"बिंदु 4\" नाम का बटन दबाएँ"
+    },
+    "say": {
+     "en": "Dot four, top right.",
+     "hi": "बिंदु 4, सबसे ऊपर दाईं तरफ़।"
+    },
+    "guided": true
+   },
+   {
+    "type": "learn",
+    "dots": "5",
+    "name": {
+     "en": "dot five",
+     "hi": "बिंदु 5"
+    },
+    "cellLabel": {
+     "en": "dot five",
+     "hi": "बिंदु 5"
+    },
+    "prompt": {
+     "en": "Press the button called dot five",
+     "hi": "\"बिंदु 5\" नाम का बटन दबाएँ"
+    },
+    "say": {
+     "en": "Dot five, middle right.",
+     "hi": "बिंदु 5, बीच में दाईं तरफ़।"
+    },
+    "guided": true
+   },
+   {
+    "type": "learn",
+    "dots": "6",
+    "name": {
+     "en": "dot six",
+     "hi": "बिंदु 6"
+    },
+    "cellLabel": {
+     "en": "dot six",
+     "hi": "बिंदु 6"
+    },
+    "prompt": {
+     "en": "Press the button called dot six",
+     "hi": "\"बिंदु 6\" नाम का बटन दबाएँ"
+    },
+    "say": {
+     "en": "Dot six, bottom right.",
+     "hi": "बिंदु 6, सबसे नीचे दाईं तरफ़।"
+    },
+    "guided": true
+   },
+   {
     "type": "say",
     "text": {
-     "en": "A braille cell has six dots. In Hindi braille, अ is dot one. आ is dots three four five. इ is dots two four. ई is dots three five.",
-     "hi": "ब्रैल सेल में छह बिंदु हैं। हिंदी ब्रैल में अ का बिंदु एक। आ के बिंदु तीन चार पाँच। इ के बिंदु दो चार। ई के बिंदु तीन पाँच।"
+     "en": "You have found all six dots. Now the letters: each one is a fixed set of dots, and I will name the dots and where they sit. Press Enter to go on.",
+     "hi": "आपने छहों बिंदु ढूँढ लिए। अब अक्षर: हर अक्षर बिंदुओं का एक तय सेट है, और मैं बिंदु और उनकी जगह दोनों बताऊँगा। आगे बढ़ने के लिए Enter दबाएँ।"
     }
    },
    {
@@ -21,8 +147,12 @@ window.LESSONS_HI = [
      "hi": "अ"
     },
     "prompt": {
-     "en": "Write अ",
-     "hi": "अ लिखो"
+     "en": "Write अ. It is dot 1, left column top.",
+     "hi": "अ लिखो। बिंदु 1, सबसे ऊपर बाईं तरफ़।"
+    },
+    "say": {
+     "en": "अ is dot 1: the top left dot, alone. Press S, then Enter.",
+     "hi": "अ का बिंदु 1 है: सबसे ऊपर बाईं तरफ़ का बिंदु, अकेला। S दबाएँ, फिर Enter।"
     }
    },
    {
@@ -33,8 +163,12 @@ window.LESSONS_HI = [
      "hi": "आ"
     },
     "prompt": {
-     "en": "Write आ",
-     "hi": "आ लिखो"
+     "en": "Write आ. It is dots 3, 4 and 5.",
+     "hi": "आ लिखो। बिंदु 3, 4 और 5।"
+    },
+    "say": {
+     "en": "आ is dots 3, 4 and 5: bottom left, top right, middle right. Press F, J, K, then Enter.",
+     "hi": "आ के बिंदु 3, 4, 5 हैं: सबसे नीचे बाईं तरफ़, सबसे ऊपर दाईं तरफ़, बीच में दाईं तरफ़। F, J, K दबाएँ, फिर Enter।"
     }
    },
    {
@@ -45,8 +179,12 @@ window.LESSONS_HI = [
      "hi": "इ"
     },
     "prompt": {
-     "en": "Write इ",
-     "hi": "इ लिखो"
+     "en": "Write इ. It is dots 2 and 4.",
+     "hi": "इ लिखो। बिंदु 2 और 4।"
+    },
+    "say": {
+     "en": "इ is dots 2 and 4: middle left and top right. Press D, J, then Enter.",
+     "hi": "इ के बिंदु 2 और 4 हैं: बीच में बाईं तरफ़ और सबसे ऊपर दाईं तरफ़। D, J दबाएँ, फिर Enter।"
     }
    },
    {
@@ -57,8 +195,19 @@ window.LESSONS_HI = [
      "hi": "ई"
     },
     "prompt": {
-     "en": "Write ई",
-     "hi": "ई लिखो"
+     "en": "Write ई. It is dots 3 and 5.",
+     "hi": "ई लिखो। बिंदु 3 और 5।"
+    },
+    "say": {
+     "en": "ई is dots 3 and 5: bottom left and middle right. Press F, K, then Enter.",
+     "hi": "ई के बिंदु 3 और 5 हैं: सबसे नीचे बाईं तरफ़ और बीच में दाईं तरफ़। F, K दबाएँ, फिर Enter।"
+    }
+   },
+   {
+    "type": "say",
+    "text": {
+     "en": "Now without the answer in front of you. Write each letter you hear. Two right in a row and it is yours. Press Enter to start.",
+     "hi": "अब बिना जवाब सामने देखे। जो अक्षर सुनें उसे लिखें। लगातार दो बार सही, तो वह आपका। शुरू करने के लिए Enter दबाएँ।"
     }
    },
    {
@@ -94,7 +243,11 @@ window.LESSONS_HI = [
      }
     ]
    }
-  ]
+  ],
+  "about": {
+   "en": "The shape of a cell, where the six dots are, and the letters अ आ इ ई. Start here.",
+   "hi": "सेल का आकार, छह बिंदु कहाँ होते हैं, और अ आ इ ई। यहीं से शुरू करें।"
+  }
  },
  {
   "id": "hi2",
@@ -229,7 +382,11 @@ window.LESSONS_HI = [
      }
     ]
    }
-  ]
+  ],
+  "about": {
+   "en": "Five more vowels, उ ऊ ए ऐ ओ औ, and the dots each one uses.",
+   "hi": "पाँच और स्वर, उ ऊ ए ऐ ओ औ, और हर एक के बिंदु।"
+  }
  },
  {
   "id": "hi3",
@@ -345,7 +502,11 @@ window.LESSONS_HI = [
      }
     ]
    }
-  ]
+  ],
+  "about": {
+   "en": "The first consonants, क ख ग घ ङ, one cell each.",
+   "hi": "पहले व्यंजन, क ख ग घ ङ, हर एक एक सेल में।"
+  }
  },
  {
   "id": "hi4",
@@ -461,7 +622,11 @@ window.LESSONS_HI = [
      }
     ]
    }
-  ]
+  ],
+  "about": {
+   "en": "च छ ज झ ञ, and the two-dot shape that runs through them.",
+   "hi": "च छ ज झ ञ, और इनमें दोहराने वाली दो-बिंदु की बनावट।"
+  }
  },
  {
   "id": "hi5",
@@ -577,7 +742,11 @@ window.LESSONS_HI = [
      }
     ]
    }
-  ]
+  ],
+  "about": {
+   "en": "ट ठ ड ढ ण, the retroflex row, and ड़ and ढ़ which are letters of their own.",
+   "hi": "ट ठ ड ढ ण, और ड़ तथा ढ़ जो अपने अलग अक्षर हैं।"
+  }
  },
  {
   "id": "hi6",
@@ -693,7 +862,11 @@ window.LESSONS_HI = [
      }
     ]
    }
-  ]
+  ],
+  "about": {
+   "en": "त थ द ध न, and how they differ from the row above.",
+   "hi": "त थ द ध न, और ये ऊपर की पंक्ति से कैसे अलग हैं।"
+  }
  },
  {
   "id": "hi7",
@@ -809,7 +982,11 @@ window.LESSONS_HI = [
      }
     ]
    }
-  ]
+  ],
+  "about": {
+   "en": "प फ ब भ म, including फ, which is dots one two four.",
+   "hi": "प फ ब भ म, इनमें फ, जो बिंदु एक दो चार है।"
+  }
  },
  {
   "id": "hi8",
@@ -982,7 +1159,11 @@ window.LESSONS_HI = [
      }
     ]
    }
-  ]
+  ],
+  "about": {
+   "en": "य र ल व श ष स ह, the rest of the consonants.",
+   "hi": "य र ल व श ष स ह, बाकी व्यंजन।"
+  }
  },
  {
   "id": "hi9",
@@ -1136,7 +1317,11 @@ window.LESSONS_HI = [
      }
     ]
    }
-  ]
+  ],
+  "about": {
+   "en": "Vowel signs after a consonant: ा ि ी ु ू े ै ो ौ, and how they sit in the cell.",
+   "hi": "व्यंजन के बाद लगने वाली मात्राएँ: ा ि ी ु ू े ै ो ौ, और सेल में उनकी जगह।"
+  }
  },
  {
   "id": "hi10",
@@ -1209,6 +1394,10 @@ window.LESSONS_HI = [
      "hi": "कल"
     }
    }
-  ]
+  ],
+  "about": {
+   "en": "The halant, and your first words: कमल, नमक, कल.",
+   "hi": "हलंत, और आपके पहले शब्द: कमल, नमक, कल।"
+  }
  }
 ];

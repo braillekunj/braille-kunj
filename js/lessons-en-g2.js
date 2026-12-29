@@ -253,7 +253,11 @@ window.LESSONS_EN_G2 = [
      }
     ]
    }
-  ]
+  ],
+  "about": {
+   "en": "Twelve letters that stand alone for a whole word, like b for but. After this you can read twelve more words.",
+   "hi": "बारह अक्षर जो अकेले पूरा शब्द बनते हैं, जैसे b अकेला but। इसके बाद आप बारह और शब्द पढ़ सकेंगे।"
+  }
  },
  {
   "id": "g2b",
@@ -490,7 +494,11 @@ window.LESSONS_EN_G2 = [
      }
     ]
    }
-  ]
+  ],
+  "about": {
+   "en": "The other eleven word signs, like p for people.",
+   "hi": "बाकी ग्यारह वर्डसाइन, जैसे p अकेला people।"
+  }
  },
  {
   "id": "g2c",
@@ -613,7 +621,11 @@ window.LESSONS_EN_G2 = [
      }
     ]
    }
-  ]
+  ],
+  "about": {
+   "en": "The five word signs that come up most in English: and, for, of, the, with.",
+   "hi": "अंग्रेज़ी में सबसे ज़्यादा आने वाले पाँच वर्डसाइन: and, for, of, the, with।"
+  }
  },
  {
   "id": "g2d",
@@ -755,7 +767,11 @@ window.LESSONS_EN_G2 = [
      }
     ]
    }
-  ]
+  ],
+  "about": {
+   "en": "Six more word signs: child, shall, this, which, out, still.",
+   "hi": "छह और वर्डसाइन: child, shall, this, which, out, still।"
+  }
  },
  {
   "id": "g2e",
@@ -897,7 +913,11 @@ window.LESSONS_EN_G2 = [
      }
     ]
    }
-  ]
+  ],
+  "about": {
+   "en": "Groups of letters that take one cell inside a word: ch, gh, sh, th, wh, ed.",
+   "hi": "शब्द के अंदर एक सेल में आने वाले अक्षर-समूह: ch, gh, sh, th, wh, ed।"
+  }
  },
  {
   "id": "g2f",
@@ -1039,7 +1059,11 @@ window.LESSONS_EN_G2 = [
      }
     ]
    }
-  ]
+  ],
+  "about": {
+   "en": "Six more groups: er, ou, ow, st, ing, ar. Now you can read words like going and star.",
+   "hi": "छह और समूह: er, ou, ow, st, ing, ar। अब आप going और star जैसे शब्द पढ़ सकेंगे।"
+  }
  },
  {
   "id": "g2g",
@@ -1181,7 +1205,11 @@ window.LESSONS_EN_G2 = [
      }
     ]
    }
-  ]
+  ],
+  "about": {
+   "en": "Six signs that stand alone for a word from the lower part of the cell: be, enough, were, his, in, was.",
+   "hi": "छह चिह्न जो अकेले पूरा शब्द बनते हैं: be, enough, were, his, in, was।"
+  }
  },
  {
   "id": "g2h",
@@ -1285,7 +1313,11 @@ window.LESSONS_EN_G2 = [
      }
     ]
    }
-  ]
+  ],
+  "about": {
+   "en": "Groups from the lower cell: ea, be, bb, con. Now you can read bread and rabbit.",
+   "hi": "नीचे के हिस्से के समूह: ea, be, bb, con। अब आप bread और rabbit पढ़ सकेंगे।"
+  }
  },
  {
   "id": "g2i",
@@ -1427,7 +1459,11 @@ window.LESSONS_EN_G2 = [
      }
     ]
    }
-  ]
+  ],
+  "about": {
+   "en": "Six more lower groups: cc, dis, en, ff, gg, in.",
+   "hi": "छह और नीचे के समूह: cc, dis, en, ff, gg, in।"
+  }
  },
  {
   "id": "g2j",
@@ -1647,7 +1683,11 @@ window.LESSONS_EN_G2 = [
      "hi": "lord"
     }
    }
-  ]
+  ],
+  "about": {
+   "en": "The first seventeen whole words that have their own sign, from upon to lord.",
+   "hi": "अपना अलग चिह्न रखने वाले पहले सत्रह शब्द, upon से lord तक।"
+  }
  },
  {
   "id": "g2k",
@@ -1855,7 +1895,11 @@ window.LESSONS_EN_G2 = [
      "hi": "work"
     }
    }
-  ]
+  ],
+  "about": {
+   "en": "Sixteen more whole words, from mother to work.",
+   "hi": "सोलह और पूरे शब्द, mother से work तक।"
+  }
  },
  {
   "id": "g2l",
@@ -1919,7 +1963,11 @@ window.LESSONS_EN_G2 = [
      "hi": "less"
     }
    }
-  ]
+  ],
+  "about": {
+   "en": "Endings that take one cell: ound, ance, sion, less.",
+   "hi": "एक सेल में आने वाले अंत: ound, ance, sion, less।"
+  }
  },
  {
   "id": "g2m",
@@ -1983,7 +2031,11 @@ window.LESSONS_EN_G2 = [
      "hi": "ful"
     }
    }
-  ]
+  ],
+  "about": {
+   "en": "Endings ount, ence, ong, ful.",
+   "hi": "अंत: ount, ence, ong, ful।"
+  }
  },
  {
   "id": "g2n",
@@ -2047,7 +2099,11 @@ window.LESSONS_EN_G2 = [
      "hi": "ity"
     }
    }
-  ]
+  ],
+  "about": {
+   "en": "Endings tion, ness, ment, ity.",
+   "hi": "अंत: tion, ness, ment, ity।"
+  }
  },
  {
   "id": "g2o",
@@ -2380,7 +2436,11 @@ window.LESSONS_EN_G2 = [
      "hi": "first"
     }
    }
-  ]
+  ],
+  "about": {
+   "en": "The first shortforms: whole words written as one small sign, like about and after.",
+   "hi": "पहले शॉर्टफ़ॉर्म: पूरा शब्द एक छोटे चिह्न में, जैसे about और after।"
+  }
  },
  {
   "id": "g2p",
@@ -2715,7 +2775,11 @@ window.LESSONS_EN_G2 = [
      "hi": "today"
     }
    }
-  ]
+  ],
+  "about": {
+   "en": "Shortforms of three letters, like good, great, little.",
+   "hi": "तीन अक्षरों वाले शॉर्टफ़ॉर्म, जैसे good, great, little।"
+  }
  },
  {
   "id": "g2q",
@@ -3044,6 +3108,10 @@ window.LESSONS_EN_G2 = [
      "hi": "oneself"
     }
    }
-  ]
+  ],
+  "about": {
+   "en": "The last shortforms, together, because, before. After this you have all of Grade 2.",
+   "hi": "आख़िरी शॉर्टफ़ॉर्म, together, because, before। इसके बाद ग्रेड 2 पूरा।"
+  }
  }
 ];

@@ -17,16 +17,21 @@
       translate: 'Translate', translateSub: 'Text to braille, and a .brf file',
       games: 'Games', gamesSub: 'Practice what you learned',
       about: 'About', aboutSub: 'How to use it, and what it does not do',
+      instrKicker: 'What to do now',
+      voiceOn: 'App voice on', voiceOff: 'App voice off',
+      voiceOnAria: 'App voice is on. Press to turn the app voice off.', voiceOffAria: 'App voice is off. Press to turn the app voice on.', sayAgain: 'Say it again', showAnswer: 'Show the answer',
+      startHere: 'Start here', pathHint: 'Work down the list. Each lesson only uses the cells from the ones above it.',
+      readPage: 'Read this page aloud', readPageText: 'Braille Kunj. Braille from the first dot, in Hindi and English, out loud and on the screen. To begin, choose I listen or I can see the screen, then press Start learning. Lesson one starts at the very beginning: what a braille cell is, and where the six dots are.',
       learnTitle: 'Learn braille', learnHint: 'Hindi braille first, then English. Start at lesson 1 of either. A lesson waits until you have the cells.',
       groupHi: 'Hindi braille (Bharati Braille 2.1)', groupEn: 'English braille (UEB, Grade 1 and Grade 2)',
       backHome: 'Back to home', backLessons: 'Back to lessons',
       repeat: 'Repeat', clear: 'Clear', enter: 'Enter cell', showCell: 'Show cell',
       cellLabel: 'Your cell', theCell: 'The cell',
-      keyHint: 'On a computer press S D F J K L for dots 1 to 6, then Enter. On a phone tap the dots, then Enter.',
+      keyHint: 'On a computer press S D F J K L for dots 1 to 6, then Enter. Alt+R says the instruction again. On a phone tap the dots, then Enter.',
       modeTitle: 'How will you use this?',
-      modeHint: 'It changes how much is spoken and how much is shown. You can change it later.',
-      modeAudio: 'I listen', modeAudioSub: 'Speech first. For screen reader and keyboard users.',
-      modeVisual: 'I can see the screen', modeVisualSub: 'The cell is always drawn, with speech as well.',
+      modeHint: 'Choose once. You can change it at any time, and the app voice switch is always in the top bar.',
+      modeAudio: 'I use a screen reader', modeAudioSub: 'VoiceOver or TalkBack reads the instructions. The app stays quiet so it does not talk over them.',
+      modeVisual: 'Read it to me', modeVisualSub: 'The app speaks each instruction aloud, and the cell is always drawn.',
       trTitle: 'Translate', trLabel: 'Text to translate', trGo: 'Translate', trBrf: 'Download .brf',
       trSize: 'Page size for .brf',
       trNote: 'Rupee amounts are written as "Rs." because no braille sign is standard for the rupee.',
@@ -56,16 +61,21 @@
       translate: 'अनुवाद', translateSub: 'टेक्स्ट से ब्रैल, और .brf फ़ाइल',
       games: 'खेल', gamesSub: 'जो सीखा है उसका अभ्यास',
       about: 'परिचय', aboutSub: 'कैसे इस्तेमाल करें, और यह क्या नहीं करता',
+      instrKicker: 'अब क्या करना है',
+      voiceOn: 'आवाज़ चालू', voiceOff: 'आवाज़ बंद',
+      voiceOnAria: 'आवाज़ चालू है। बंद करने के लिए दबाएँ।', voiceOffAria: 'आवाज़ बंद है। चालू करने के लिए दबाएँ।', sayAgain: 'फिर से सुनें', showAnswer: 'जवाब दिखाएँ',
+      startHere: 'यहीं से शुरू', pathHint: 'सूची में ऊपर से नीचे चलें। हर पाठ में सिर्फ़़ वही सेल आती हैं जो ऊपर के पाठों में आई हैं।',
+      readPage: 'यह पृष्ठ सुनें', readPageText: 'ब्रैल कुंज। पहले बिंदु से ब्रैल, हिंदी और अंग्रेज़ी में। शुरू करने के लिए पहले चुनें कि आप सुनते हैं या स्क्रीन देख सकते हैं, फिर सीखना शुरू करें दबाएँ। पाठ एक बिलकुल शुरू से है: ब्रैल सेल क्या है, और छह बिंदु कहाँ होते हैं।',
       learnTitle: 'ब्रैल सीखें', learnHint: 'पहले हिंदी ब्रैल, फिर अंग्रेज़ी। किसी भी हिस्से का पाठ 1 से शुरू करें। पाठ तब तक आगे नहीं बढ़ता जब तक बिंदु न आ जाएँ।',
       groupHi: 'हिंदी ब्रैल (भारती ब्रैल 2.1)', groupEn: 'अंग्रेज़ी ब्रैल (UEB, ग्रेड 1 और ग्रेड 2)',
       backHome: 'होम पर वापस', backLessons: 'पाठों पर वापस',
       repeat: 'दोहराएँ', clear: 'मिटाएँ', enter: 'सेल दर्ज करें', showCell: 'सेल दिखाएँ',
       cellLabel: 'आपकी सेल', theCell: 'सेल',
-      keyHint: 'कंप्यूटर पर बिंदु 1 से 6 के लिए S D F J K L दबाएँ, फिर Enter। फ़ोन पर बिंदुओं को छुएँ, फिर Enter।',
+      keyHint: 'कंप्यूटर पर बिंदु 1 से 6 के लिए S D F J K L दबाएँ, फिर Enter। Alt+R से निर्देश फिर से सुनाई देगा। फ़ोन पर बिंदुओं को छुएँ, फिर Enter।',
       modeTitle: 'आप इसका इस्तेमाल कैसे करेंगे?',
-      modeHint: 'इससे तय होता है कि कितना बोला जाए और कितना दिखाया जाए। बाद में बदल सकते हैं।',
-      modeAudio: 'मैं सुनता हूँ', modeAudioSub: 'पहले आवाज़। स्क्रीन रीडर और कीबोर्ड से पढ़ने वालों के लिए।',
-      modeVisual: 'मैं स्क्रीन देख सकता हूँ', modeVisualSub: 'सेल हमेशा दिखेगी, आवाज़ के साथ।',
+      modeHint: 'एक बार चुनें। बाद में कभी भी बदल सकते हैं, और आवाज़ का बटन हमेशा ऊपर रहता है।',
+      modeAudio: 'मैं स्क्रीन रीडर से पढ़ता हूँ', modeAudioSub: 'VoiceOver या TalkBack निर्देश पढ़ेगा। ऐप चुप रहेगा ताकि वह बीच में न बोले।',
+      modeVisual: 'मुझे सुनाकर समझायें', modeVisualSub: 'ऐप हर निर्देश बोलकर बताएगा, और सेल हमेशा दिखेगी।',
       trTitle: 'अनुवाद', trLabel: 'जो टेक्स्ट अनुवाद करना है', trGo: 'अनुवाद करें', trBrf: '.brf डाउनलोड करें',
       trSize: '.brf के लिए पेज साइज़',
       trNote: 'रुपये का कोई मानक ब्रैल चिह्न नहीं है, इसलिए रुपया "Rs." लिखा जाता है।',
@@ -130,7 +140,17 @@
     $('home-translate').textContent = t('translate'); $('home-translate-sub').textContent = t('translateSub');
     $('home-games').textContent = t('games'); $('home-games-sub').textContent = t('gamesSub');
     $('home-about').textContent = t('about'); $('home-about-sub').textContent = t('aboutSub');
-    $('learn-title').textContent = t('learnTitle'); $('learn-hint').textContent = t('learnHint');
+    $('learn-title').textContent = t('learnTitle');
+    $('learn-hint').textContent = t('pathHint');
+    if ($('btn-read-home')) $('btn-read-home').textContent = t('readPage');
+    if ($('instr-kicker')) $('instr-kicker').textContent = t('instrKicker');
+    if ($('instr-block')) $('instr-block').setAttribute('aria-label', t('instrKicker'));
+    if ($('btn-instr-repeat')) $('btn-instr-repeat').textContent = t('sayAgain');
+    if (input && input._paint) input._paint();
+    setVoice(global.Speech ? global.Speech.enabled : true);
+    if ($('btn-show')) $('btn-show').textContent = t('showAnswer');
+
+    labelEnter(input ? input.value() : '');
     $('cell-label').textContent = t('cellLabel');
     if ($('game-cell-label')) $('game-cell-label').textContent = t('cellLabel');
     if (gameCellView) gameCellView.setCaption(t('theCell'));
@@ -142,8 +162,6 @@
     if ($('btn-game-back')) $('btn-game-back').textContent = t('backGames');
     $('key-hint').textContent = t('keyHint');
     $('btn-enter').textContent = t('enter');
-    $('btn-repeat').innerHTML = t('repeat') + ' <kbd>Alt+R</kbd>';
-    $('btn-show').textContent = t('showCell');
     $('btn-clear').innerHTML = t('clear') + ' <kbd>Backspace</kbd>';
     $('tr-title').textContent = t('trTitle'); $('tr-label').textContent = t('trLabel');
     $('tr-go').textContent = t('trGo'); $('tr-brf').textContent = t('trBrf');
@@ -175,11 +193,37 @@
       if (el) el.hidden = (v !== view);
     });
     state.view = view;
+    if (view === 'lesson' && $('instr-block')) { $('instr-block').focus(); return; }
     var h = $('view-' + view).querySelector('h1,h2');
     if (h) { h.setAttribute('tabindex', '-1'); h.focus(); }
   }
 
   function lessonsFor(lang) { return (global.LESSONS && global.LESSONS[lang]) || []; }
+
+  /* The buttons say in words what they will do, not only what they look like. */
+  function labelEnter(dots) {
+    var b = $('btn-enter');
+    if (!b) return;
+    var hi = state.lang === 'hi';
+    var list = (dots || '').split('').join(' ');
+    b.setAttribute('aria-label', dots
+      ? (hi ? 'सेल दर्ज करें: अभी बिंदु ' + list + ' दबे हैं' : 'Enter cell: dots ' + list + ' are pressed now')
+      : (hi ? 'सेल दर्ज करें: अभी कोई बिंदु नहीं दबा है' : 'Enter cell: no dots pressed yet'));
+  }
+
+  /* The app's own voice is an addition. A screen reader user turns it off here, once,
+     and it stays off. Browsers cannot report a running screen reader, so this is the switch. */
+  function setVoice(on) {
+    if (global.Speech) global.Speech.setEnabled(on);
+    store('bc.voice', !!on);
+    var b = $('btn-voice');
+    if (b) {
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.setAttribute('aria-label', on ? t('voiceOnAria') : t('voiceOffAria'));
+    }
+    var txt = $('btn-voice-text');
+    if (txt) txt.textContent = on ? t('voiceOn') : t('voiceOff');
+  }
 
   function setBar(pct) {
     var bar = $('lesson-bar');
@@ -241,8 +285,11 @@
         if (s.items) count += s.items.length;
         if (s.cells) count += s.cells.length;
       });
-      b.innerHTML = '<span>' + (i + 1) + '. ' + (les.title[state.lang] || les.title.en) + '</span>' +
-        '<span class="meta">' + count + ' ' + t('cells') + (done[les.id] ? ' · <span class="done">' + t('done') + '</span>' : '') + '</span>';
+      var about = les.about ? (les.about[state.lang] || les.about.en) : '';
+      var start = (i === 0 && !done[les.id]) ? '<span class="lesson-start">' + t('startHere') + '</span>' : '';
+      b.innerHTML = '<span class="lesson-row"><span class="lesson-title">' + (i + 1) + '. ' + (les.title[state.lang] || les.title.en) + '</span>' +
+        '<span class="meta">' + start + count + ' ' + t('cells') + (done[les.id] ? ' · <span class="done">' + t('done') + '</span>' : '') + '</span></span>' +
+        (about ? '<span class="lesson-about">' + about + '</span>' : '');
       b.addEventListener('click', function () { startLesson(les); });
       li.appendChild(b);
       list.appendChild(li);
@@ -258,11 +305,11 @@
     setBar(0);
     $('lesson-name').textContent = les.title[state.lang] || les.title.en;
     if (global.Speech) global.Speech.unlock();
-    voiceNote();
-    runner.start(les, state.lang, state.mode || 'visual');
+    voiceNote(true);
+    runner.start(les, state.lang, state.mode || 'voice');
   }
 
-  function voiceNote() {
+  function voiceNote(alsoSpeak) {
     var missing = state.lang === 'hi' && global.Speech && !global.Speech.hasLang('hi');
     ['voice-note', 'game-voice-note'].forEach(function (id) {
       var el = $(id);
@@ -270,6 +317,8 @@
       el.hidden = !missing;
       el.textContent = missing ? t('voiceWarn') : '';
     });
+    /* a learner who cannot see the note has to hear why the lesson is silent */
+    if (missing && alsoSpeak && global.Speech) global.Speech.say(S.en.voiceWarn);
   }
 
   function renderGames() {
@@ -318,7 +367,7 @@
     gameInput.enable(true);
     gameInput.clear();
     gameHost = new global.GameRoom.host({
-      lang: state.lang, mode: state.mode || 'visual', say: function (txt, opts) { if (global.Speech) global.Speech.say(txt, opts); },
+      lang: state.lang, mode: state.mode || 'voice', say: function (txt, opts) { if (global.Speech) global.Speech.say(txt, opts); },
       input: gameInput, cellView: gameCellView,
       els: { prompt: $('game-prompt'), status: $('game-status'), feedback: $('game-feedback'), choices: $('game-choices'), inputWrap: $('game-cell'), enterBtn: $('btn-game-enter') },
       onEnd: function () { gameInput.enable(false); }
@@ -361,7 +410,7 @@
     gameInput.enable(true);
     gameInput.clear();
     gameHost = new global.GameRoom.host({
-      lang: state.lang, mode: state.mode || 'visual', say: function (txt, opts) { if (global.Speech) global.Speech.say(txt, opts); },
+      lang: state.lang, mode: state.mode || 'voice', say: function (txt, opts) { if (global.Speech) global.Speech.say(txt, opts); },
       input: gameInput, cellView: gameCellView,
       els: { prompt: $('game-prompt'), status: $('game-status'), feedback: $('game-feedback'), choices: $('game-choices'), inputWrap: $('game-cell'), enterBtn: $('btn-game-enter') },
       onEnd: function () { gameInput.enable(false); }
@@ -427,8 +476,11 @@
   }
 
   function setMode(mode) {
+    if (mode === 'audio') mode = 'screenreader';
+    if (mode === 'visual') mode = 'voice';
     state.mode = mode;
     store('bc.mode', mode);
+    setVoice(mode !== 'screenreader');
     $('mode-card').hidden = true;
     document.querySelectorAll('.mode-opt').forEach(function (b) {
       b.setAttribute('aria-pressed', state.mode === b.getAttribute('data-mode') ? 'true' : 'false');
@@ -439,16 +491,25 @@
   function boot() {
     global.LESSONS = { en: (global.LESSONS_EN || []).concat(global.LESSONS_EN_G2 || []), hi: global.LESSONS_HI || [] };
     state.mode = store('bc.mode');
+    if (state.mode === 'audio') state.mode = 'screenreader';
+    if (state.mode === 'visual') state.mode = 'voice';
     if (state.mode) $('mode-card').hidden = true;
+    var savedVoice = store('bc.voice');
+    if (savedVoice === false || state.mode === 'screenreader') setVoice(false);
 
     input = new global.BrailleInput($('cell'), {
+      dotLabel: function (d, on) {
+        return state.lang === 'hi'
+          ? 'बिंदु ' + d + (on ? ', दबा हुआ' : ', नहीं दबा')
+          : 'Dot ' + d + (on ? ', up' : ', not pressed');
+      },
       onSubmit: function () { runner.press(); },
       onRepeat: function () { runner.repeat(); },
       onClear: function () {},
       onChange: function (d, on, dots) {
         var el = $('typed');
-        if (!el) return;
-        el.textContent = dots ? (state.lang === 'hi' ? 'बिंदु ' + dots.split('').join(' ') : 'dots ' + dots.split('').join(' ')) : '';
+        if (el) el.textContent = dots ? (state.lang === 'hi' ? 'बिंदु ' + dots.split('').join(' ') : 'dots ' + dots.split('').join(' ')) : '';
+        labelEnter(dots);
       },
       onEscape: function () { show('learn'); input.enable(false); }
     });
@@ -462,7 +523,7 @@
     gameCellView = new global.CellView($('game-cellview'), { caption: t('theCell') });
     runner = new global.LessonRunner({
       promptEl: $('prompt'), feedbackEl: $('feedback'), typedEl: $('typed'), progressEl: $('lesson-progress'),
-      input: input, cellView: cellView,
+      input: input, cellView: cellView, instrEl: $('instr-block'), moreEl: $('instr-more'),
       onStep: function (i, n) { setBar(n ? (i / n) * 100 : 0); },
       onFinish: function (les) { markDone(les.id); renderLessons(); setBar(100); showLessonDone(les); }
     });
@@ -483,7 +544,8 @@
 
     $('lang-hi').addEventListener('click', function () { state.lang = 'hi'; if (gameHost) gameHost.stop(); applyStrings(); });
     $('lang-en').addEventListener('click', function () { state.lang = 'en'; if (gameHost) gameHost.stop(); applyStrings(); });
-    $('btn-repeat').addEventListener('click', function () { runner.repeat(); });
+    if ($('btn-repeat')) $('btn-repeat').addEventListener('click', function () { runner.sayInstruction(); });
+    if ($('btn-instr-repeat')) $('btn-instr-repeat').addEventListener('click', function () { runner.sayInstruction(); });
     $('btn-show').addEventListener('click', function () { runner.showCell(); });
     $('btn-clear').addEventListener('click', function () { input.clear(true); });
     $('btn-enter').addEventListener('click', function () { runner.press(); });
@@ -496,6 +558,28 @@
     $('tr-go').addEventListener('click', translateNow);
     $('tr-brf').addEventListener('click', downloadBrf);
     $('brand-home').addEventListener('click', function (e) { e.preventDefault(); show('home'); });
+    if ($('btn-voice')) {
+      $('btn-voice').addEventListener('click', function () {
+        setVoice(!(global.Speech && global.Speech.enabled));
+      });
+    }
+    if ($('btn-read-home')) {
+      $('btn-read-home').addEventListener('click', function () {
+        if (global.Speech) { global.Speech.unlock(); global.Speech.say(t('readPageText')); }
+      });
+    }
+    /* iOS only lets speech start inside a gesture: take the first one, whatever it is */
+    (function () {
+      var once = function () {
+        if (global.Speech) global.Speech.unlock();
+        document.removeEventListener('pointerdown', once, true);
+        document.removeEventListener('touchstart', once, true);
+        document.removeEventListener('keydown', once, true);
+      };
+      document.addEventListener('pointerdown', once, true);
+      document.addEventListener('touchstart', once, true);
+      document.addEventListener('keydown', once, true);
+    })();
 
     applyStrings();
     show('home');
